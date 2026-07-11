@@ -1,0 +1,931 @@
+import { useEffect, useMemo, useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import {
+  Menu,
+  X,
+  Globe,
+  ArrowRight,
+  Mail,
+  Briefcase,
+  GraduationCap,
+  UserRound,
+  Code2,
+  ClipboardCheck,
+  FileText,
+  FolderKanban,
+  FlaskConical,
+  Phone,
+  Download,
+} from 'lucide-react'
+import { useLanguage } from './hooks/useLanguage'
+import { translations } from './data/translations'
+import { portfolioData } from './data/portfolioData'
+import profileImage from './assets/images/foto.jpg'
+import aboutPhoto2 from './assets/images/foto2.jpg'
+import headerLogo from './assets/images/icon.png'
+
+
+function RevealSection({ children, delay = 0 }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 28 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, delay }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+function SectionHeader({ eyebrow, title, subtitle }) {
+  return (
+    <div className="mb-10 max-w-3xl">
+      <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+        {eyebrow}
+      </p>
+      <h2 className="mt-3 text-3xl font-bold text-slate-900">{title}</h2>
+      <p className="mt-4 leading-8 text-slate-600">{subtitle}</p>
+    </div>
+  )
+}
+
+function App() {
+  const { language, toggleLanguage } = useLanguage()
+  const t = translations[language]
+
+  const cvFileName = 'M-Yahya-Ubaidillah-CV.pdf'
+  const cvPublicPath = portfolioData?.cv?.publicPath || `/cv/${cvFileName}`
+  const cvLabel = t?.hero?.downloadCv || 'Unduh CV'
+  const cvLabe2 = t?.contact?.downloadCv || 'Unduh CV'
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [projectFilter, setProjectFilter] = useState('all')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const [activeSection, setActiveSection] = useState('home')
+  const [showBackToTop, setShowBackToTop] = useState(false)
+
+  const navItems = [
+    { key: 'home', label: t.nav.home, href: '#home' },
+    { key: 'about', label: t.nav.about, href: '#about' },
+    { key: 'education', label: t.nav.education, href: '#education' },
+    { key: 'experience', label: t.nav.experience, href: '#experience' },
+    { key: 'skills', label: t.nav.skills, href: '#skills' },
+    { key: 'projects', label: t.nav.projects, href: '#projects' },
+    { key: 'contact', label: t.nav.contact, href: '#contact' },
+  ]
+
+  const filterButtons = [
+    { key: 'all', label: t.projects.filterAll },
+    { key: 'application', label: t.projects.filterApplication },
+    { key: 'research', label: t.projects.filterResearch },
+  ]
+
+  const filteredProjects = useMemo(() => {
+    if (projectFilter === 'all') return portfolioData.projects
+    return portfolioData.projects.filter(
+      (project) => project.category.id === projectFilter
+    )
+  }, [projectFilter])
+
+  useEffect(() => {
+    const sectionIds = [
+      'home',
+      'about',
+      'education',
+      'experience',
+      'skills',
+      'projects',
+      'contact',
+    ]
+
+    const handleScroll = () => {
+      setShowBackToTop(window.scrollY > 500)
+
+      let currentSection = 'home'
+
+      for (const id of sectionIds) {
+        const element = document.getElementById(id)
+        if (element) {
+          const offsetTop = element.offsetTop - 140
+          if (window.scrollY >= offsetTop) {
+            currentSection = id
+          }
+        }
+      }
+
+      setActiveSection(currentSection)
+    }
+
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll)
+    }
+  }, [])
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        if (selectedProject) setSelectedProject(null)
+        if (mobileMenuOpen) setMobileMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [selectedProject, mobileMenuOpen])
+
+  useEffect(() => {
+    if (selectedProject) {
+      document.body.style.overflow = 'hidden'
+    } else {
+      document.body.style.overflow = ''
+    }
+
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [selectedProject])
+
+  const isPlaceholder = (value) => {
+    if (!value) return true
+    return (
+      value.includes('your-') ||
+      value.includes('example.com') ||
+      value.includes('your_')
+    )
+  }
+
+  const normalizeUrl = (url) => {
+    if (!url || isPlaceholder(url)) return null
+    if (url.startsWith('http://') || url.startsWith('https://')) return url
+    return `https://${url}`
+  }
+
+  const contactItems = [
+    {
+      key: 'email',
+      label: t.contact.email,
+      value: portfolioData.contact.email,
+      href: isPlaceholder(portfolioData.contact.email)
+        ? null
+        : `mailto:${portfolioData.contact.email}`,
+      icon: <Mail size={20} />,
+    },
+    {
+      key: 'phone',
+      label: t.contact.phone,
+      value: portfolioData.contact.phone,
+      href: isPlaceholder(portfolioData.contact.phone)
+        ? null
+        : `https://wa.me/${portfolioData.contact.phone.replace(/\D/g, '')}`,
+      icon: <Phone size={20} />,
+    },
+    {
+      key: 'linkedin',
+      label: t.contact.linkedin,
+      value: portfolioData.contact.linkedin,
+      href: normalizeUrl(portfolioData.contact.linkedin),
+      icon: <Globe size={20} />,
+    },
+    {
+      key: 'github',
+      label: t.contact.github,
+      value: portfolioData.contact.github,
+      href: normalizeUrl(portfolioData.contact.github),
+      icon: <Globe size={20} />,
+    },
+  ]
+
+  return (
+    <div className="min-h-screen bg-gradient-to-b from-slate-50 via-white to-blue-50 text-slate-900">
+      <header className="sticky top-0 z-50 border-b border-white/60 bg-white/80 backdrop-blur-xl">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+          <a href="#home" className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+              <img
+                src={headerLogo}
+                alt="MY Tech Logo"
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div>
+              <p className="text-lg font-bold text-slate-900">
+                {portfolioData.name}
+              </p>
+              <p className="text-sm text-slate-500">
+                {portfolioData.role[language]}
+              </p>
+            </div>
+          </a>
+
+          <nav className="hidden items-center gap-3 lg:flex">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.key
+
+              return (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  className={`rounded-full px-4 py-2 text-sm font-medium transition ${
+                    isActive
+                      ? 'bg-blue-600 text-white shadow-lg shadow-blue-200'
+                      : 'text-slate-600 hover:bg-blue-50 hover:text-blue-700'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              )
+            })}
+          </nav>
+
+          <div className="hidden items-center gap-3 lg:flex">
+            <button
+              onClick={toggleLanguage}
+              className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-blue-200 hover:text-blue-700"
+            >
+              <Globe size={16} />
+              {language === 'id' ? 'EN' : 'ID'}
+            </button>
+          </div>
+
+          <button
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-700 shadow-sm lg:hidden"
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </div>
+
+        {mobileMenuOpen && (
+          <div className="border-t border-slate-100 bg-white lg:hidden">
+            <div className="mx-auto flex max-w-7xl flex-col gap-3 px-6 py-5">
+              {navItems.map((item) => (
+                <a
+                  key={item.key}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`rounded-2xl px-4 py-3 text-sm font-medium transition ${
+                    activeSection === item.key
+                      ? 'bg-blue-600 text-white'
+                      : 'bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-blue-700'
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ))}
+
+              <button
+                onClick={toggleLanguage}
+                className="mt-2 inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-3 text-sm font-medium text-slate-700"
+              >
+                <Globe size={16} />
+                {language === 'id'
+                  ? 'Switch to English'
+                  : 'Ganti ke Bahasa Indonesia'}
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      <main id="home">
+        <section className="px-6 pb-16 pt-14 lg:px-8 lg:pb-24 lg:pt-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+            >
+              <div className="inline-flex items-center rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700">
+                {t.hero.badge}
+              </div>
+
+<h1 className="mt-6 text-3xl font-extrabold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
+  {t.hero.greeting}
+  <span className="block bg-gradient-to-r from-slate-900 via-blue-700 to-sky-500 bg-clip-text text-transparent">
+    {portfolioData.name}
+  </span>
+</h1>
+
+
+
+              <p className="mt-6 text-xl font-semibold text-slate-700 sm:text-2xl">
+                {t.hero.title}
+              </p>
+
+              <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+                {t.hero.subtitle}
+              </p>
+
+              <p className="mt-5 max-w-2xl text-base leading-8 text-slate-500">
+                {portfolioData.shortIntro[language]}
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-4">
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-semibold text-white shadow-lg shadow-blue-200 transition hover:bg-blue-700"
+                >
+                  <Mail size={18} />
+                  {t.hero.primaryButton}
+                </a>
+
+                <a
+                  href="#projects"
+                  className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-white px-6 py-3 font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50"
+                >
+                  {t.hero.secondaryButton}
+                  <ArrowRight size={18} />
+                </a>
+
+                    <a
+                      href={cvPublicPath}
+                      download={cvFileName}
+                      className="inline-flex items-center gap-2 rounded-full border border-white bg-white px-6 py-3 font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50"
+                    >
+                      <Download size={18} />
+                      {cvLabel}
+                    </a>
+
+              </div>
+
+              <div className="mt-10 grid gap-4 sm:grid-cols-3">
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 text-blue-700">
+                    <Briefcase size={18} />
+                  </div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    {language === 'id'
+                      ? 'Pengalaman Industri'
+                      : 'Industry Experience'}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {language === 'id'
+                      ? 'Pengembangan aplikasi, QA, dan monitoring proyek.'
+                      : 'Application development, QA, and project monitoring.'}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                    <GraduationCap size={18} />
+                  </div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    {language === 'id'
+                      ? 'Latar Akademik'
+                      : 'Academic Background'}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {language === 'id'
+                      ? 'Didukung pendidikan informatika dan pengalaman edukasi.'
+                      : 'Supported by informatics education and teaching experience.'}
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                  <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-indigo-700">
+                    <Globe size={18} />
+                  </div>
+                  <p className="text-sm font-semibold text-slate-900">
+                    {t.hero.statsTitle}
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-600">
+                    {language === 'id'
+                      ? 'Solusi digital, dokumentasi teknis, dan implementasi teknologi.'
+                      : 'Digital solutions, technical documentation, and technology implementation.'}
+                  </p>
+                </div>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, x: 24 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.8 }}
+              className="relative"
+            >
+                <div className="relative rounded-3xl border border-white/70 bg-white p-4 shadow-2xl shadow-blue-100 sm:p-6">
+                  <div className="rounded-3xl bg-gradient-to-br from-blue-50 via-white to-sky-50 p-4">
+                    <div className="mx-auto w-full max-w-[320px] overflow-hidden rounded-3xl border border-white bg-white shadow-sm sm:max-w-[380px] lg:max-w-[440px] xl:max-w-[500px]">
+                      <img
+                        src={profileImage}
+                        alt="M. Yahya Ubaidillah"
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  </div>
+
+                <div className="mt-5 flex flex-wrap gap-3">
+                  {portfolioData.focusAreas.map((item) => (
+                    <span
+                      key={item[language]}
+                      className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700"
+                    >
+                      {item[language]}
+                    </span>
+                  ))}
+                </div>
+
+                <p className="mt-5 text-sm leading-7 text-slate-600">
+                  {t.common.availableForWork}
+                </p>
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        <section id="about" className="px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <SectionHeader
+                eyebrow={t.nav.about}
+                title={t.about.title}
+                subtitle={t.about.subtitle}
+              />
+            </RevealSection>
+
+            <div className="grid gap-8 lg:grid-cols-3">
+              <RevealSection>
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                  <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50 to-sky-50 p-4">
+                    <img
+                      src={aboutPhoto2}
+                      alt="M. Yahya Ubaidillah"
+                      className="w-full rounded-2xl object-cover"
+                    />
+                  </div>
+                  <h3 className="mt-5 text-xl font-bold text-slate-900">
+                    {portfolioData.name}
+                  </h3>
+                  <p className="mt-2 text-sm text-blue-600">
+                    {portfolioData.role[language]}
+                  </p>
+                </div>
+              </RevealSection>
+
+              <RevealSection delay={0.1}>
+                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
+                  <div className="space-y-5">
+                    {portfolioData.about[language].map((paragraph, index) => (
+                      <p key={index} className="leading-8 text-slate-600">
+                        {paragraph}
+                      </p>
+                    ))}
+                  </div>
+
+                  <div className="mt-8">
+                    <h4 className="text-lg font-semibold text-slate-900">
+                      {t.about.highlightTitle}
+                    </h4>
+
+                    <div className="mt-5 grid gap-4 md:grid-cols-3">
+                      {portfolioData.highlights.map((item) => (
+                        <div
+                          key={item[language]}
+                          className="rounded-2xl border border-blue-100 bg-blue-50 p-4"
+                        >
+                          <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm">
+                            <UserRound size={18} />
+                          </div>
+                          <p className="text-sm leading-7 text-slate-700">
+                            {item[language]}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </RevealSection>
+            </div>
+          </div>
+        </section>
+
+        <section id="education" className="bg-white/50 px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <SectionHeader
+                eyebrow={t.nav.education}
+                title={t.education.title}
+                subtitle={t.education.subtitle}
+              />
+            </RevealSection>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {portfolioData.education.map((item, index) => (
+                <RevealSection key={item.degree[language]} delay={index * 0.1}>
+                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+                      <GraduationCap size={22} />
+                    </div>
+
+                    <h3 className="text-xl font-semibold text-slate-900">
+                      {item.degree[language]}
+                    </h3>
+                    <p className="mt-2 font-medium text-blue-600">
+                      {item.institution}
+                    </p>
+                    <p className="mt-4 leading-7 text-slate-600">
+                      {item.description[language]}
+                    </p>
+                  </div>
+                </RevealSection>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="experience" className="px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <SectionHeader
+                eyebrow={t.nav.experience}
+                title={t.experience.title}
+                subtitle={t.experience.subtitle}
+              />
+            </RevealSection>
+
+            <div className="grid gap-6">
+              {portfolioData.experience.map((item, index) => (
+                <RevealSection
+                  key={item.company + item.title[language]}
+                  delay={index * 0.08}
+                >
+                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="grid gap-6 lg:grid-cols-[auto,1fr]">
+                      <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                        <Briefcase size={24} />
+                      </div>
+
+                      <div>
+                        <h3 className="text-xl font-semibold text-slate-900">
+                          {item.title[language]}
+                        </h3>
+                        <p className="mt-2 font-medium text-blue-600">
+                          {item.company}
+                        </p>
+                        <p className="mt-4 leading-7 text-slate-600">
+                          {item.description[language]}
+                        </p>
+
+                        <div className="mt-5 grid gap-3">
+                          {item.points[language].map((point, pointIndex) => (
+                            <div
+                              key={pointIndex}
+                              className="flex items-start gap-3 rounded-2xl bg-slate-50 p-4"
+                            >
+                              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-blue-500" />
+                              <p className="text-sm leading-7 text-slate-600">
+                                {point}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </RevealSection>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="skills" className="bg-white/50 px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <SectionHeader
+                eyebrow={t.nav.skills}
+                title={t.skills.title}
+                subtitle={t.skills.subtitle}
+              />
+            </RevealSection>
+
+            <div className="grid gap-6 lg:grid-cols-3">
+              {portfolioData.skillGroups.map((group, index) => (
+                <RevealSection
+                  key={group.title[language]}
+                  delay={index * 0.08}
+                >
+                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
+                      {index === 0 ? (
+                        <Code2 size={22} />
+                      ) : index === 1 ? (
+                        <ClipboardCheck size={22} />
+                      ) : (
+                        <FileText size={22} />
+                      )}
+                    </div>
+
+                    <h3 className="text-xl font-semibold text-slate-900">
+                      {group.title[language]}
+                    </h3>
+
+                    <div className="mt-5 flex flex-wrap gap-3">
+                      {group.items.map((item) => (
+                        <span
+                          key={item}
+                          className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700"
+                        >
+                          {item}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </RevealSection>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <SectionHeader
+                eyebrow={t.nav.projects}
+                title={t.projects.title}
+                subtitle={t.projects.subtitle}
+              />
+            </RevealSection>
+
+            <RevealSection>
+              <div className="mb-8 flex flex-wrap gap-3">
+                {filterButtons.map((button) => (
+                  <button
+                    key={button.key}
+                    onClick={() => setProjectFilter(button.key)}
+                    className={`rounded-full px-5 py-2.5 text-sm font-medium transition ${
+                      projectFilter === button.key
+                        ? 'bg-blue-600 text-white shadow-lg shadow-blue-200'
+                        : 'border border-blue-100 bg-white text-blue-700 hover:bg-blue-50'
+                    }`}
+                  >
+                    {button.label}
+                  </button>
+                ))}
+              </div>
+            </RevealSection>
+
+            {filteredProjects.length === 0 ? (
+              <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center text-slate-500">
+                {t.projects.empty}
+              </div>
+            ) : (
+              <div className="grid gap-6 md:grid-cols-2">
+                {filteredProjects.map((project, index) => (
+                  <RevealSection key={project.id} delay={index * 0.06}>
+                    <motion.div
+                      layout
+                      className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
+                    >
+                      <div className="flex items-start justify-between gap-4">
+                        <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                          {project.label[language]}
+                        </span>
+
+                        <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-50 text-blue-700">
+                          {project.category.id === 'research' ? (
+                            <FlaskConical size={20} />
+                          ) : (
+                            <FolderKanban size={20} />
+                          )}
+                        </div>
+                      </div>
+
+                      <h3 className="mt-5 text-xl font-semibold text-slate-900">
+                        {project.title}
+                      </h3>
+
+                      <p className="mt-4 leading-7 text-slate-600">
+                        {project.description[language]}
+                      </p>
+
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {project.technologies.map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600"
+                          >
+                            {tech}
+                          </span>
+                        ))}
+                      </div>
+
+                      <button
+                        onClick={() => setSelectedProject(project)}
+                        className="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+                      >
+                        {t.projects.openDetail}
+                        <ArrowRight size={16} />
+                      </button>
+                    </motion.div>
+                  </RevealSection>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section id="contact" className="px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <div className="rounded-3xl bg-gradient-to-r from-blue-600 to-sky-500 p-8 text-white shadow-lg">
+                <p className="text-sm font-semibold uppercase tracking-wide text-blue-100">
+                  {t.nav.contact}
+                </p>
+                <h2 className="mt-3 text-3xl font-bold">{t.contact.title}</h2>
+                <p className="mt-4 max-w-3xl leading-8 text-blue-50">
+                  {t.contact.subtitle}
+                </p>
+
+                <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+                  {contactItems.map((item) => {
+                    const content = (
+                      <div className="rounded-2xl bg-white/10 p-5 backdrop-blur-sm transition hover:bg-white/15">
+                        <div className="mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white/20">
+                          {item.icon}
+                        </div>
+                        <p className="text-sm text-blue-100">{item.label}</p>
+                        <p className="mt-2 break-words font-medium">
+                          {item.value}
+                        </p>
+                      </div>
+                    )
+
+                    if (item.href) {
+                      return (
+                        <a
+                          key={item.key}
+                          href={item.href}
+                          target={item.key === 'linkedin' || item.key === 'github' ? '_blank' : undefined}
+                          rel={item.key === 'linkedin' || item.key === 'github' ? 'noreferrer' : undefined}
+                          className="block"
+                        >
+                          {content}
+                        </a>
+                      )
+                    }
+
+                    return <div key={item.key}>{content}</div>
+                  })}
+                </div>
+
+                <div className="mt-6 flex flex-wrap gap-4">
+<a
+  href={cvPublicPath}
+  download={cvFileName}
+  className="inline-flex items-center gap-2 rounded-full border border-white bg-white px-6 py-3 font-semibold text-blue-700 shadow-sm transition hover:bg-blue-50"
+>
+  <Download size={18} className="text-blue-700" />
+  <span className="text-blue-700"> {cvLabe2} </span>
+</a>
+
+
+                </div>
+
+                <p className="mt-6 text-sm text-blue-100">{t.contact.note}</p>
+              </div>
+            </RevealSection>
+          </div>
+        </section>
+
+        <footer className="px-6 pb-8 pt-4 lg:px-8">
+          <div className="mx-auto max-w-7xl border-t border-slate-200 pt-6">
+            <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+              <div>
+                <p className="text-sm font-semibold text-slate-700">
+                  {t.footer.quickLinks}
+                </p>
+                <div className="mt-3 flex flex-wrap gap-3">
+                  {navItems.map((item) => (
+                    <a
+                      key={item.key}
+                      href={item.href}
+                      className="rounded-full bg-slate-100 px-4 py-2 text-sm text-slate-600 transition hover:bg-blue-50 hover:text-blue-700"
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+
+              <div className="text-sm text-slate-500">
+                © {new Date().getFullYear()}
+              </div>
+            </div>
+          </div>
+      </footer>
+      </main>
+
+      <AnimatePresence>
+        {selectedProject && (
+          <motion.div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/45 px-4 py-8 backdrop-blur-sm"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setSelectedProject(null)}
+          >
+            <motion.div
+              className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl"
+              initial={{ opacity: 0, scale: 0.96, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 20 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                    {selectedProject.label[language]}
+                  </span>
+                  <h3 className="mt-4 text-2xl font-bold text-slate-900">
+                    {selectedProject.title}
+                  </h3>
+                </div>
+
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-100 text-slate-600 transition hover:bg-slate-200"
+                >
+                  <X size={20} />
+                </button>
+              </div>
+
+              <div className="mt-6 space-y-6">
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                    {t.projects.overview}
+                  </p>
+                  <p className="mt-3 leading-8 text-slate-600">
+                    {selectedProject.detail[language]}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                    {t.projects.role}
+                  </p>
+                  <p className="mt-3 text-slate-700">
+                    {selectedProject.role[language]}
+                  </p>
+                </div>
+
+                <div>
+                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                    {t.projects.technologies}
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    {selectedProject.technologies.map((tech) => (
+                      <span
+                        key={tech}
+                        className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="mt-8 flex justify-end">
+                <button
+                  onClick={() => setSelectedProject(null)}
+                  className="rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+                >
+                  {t.projects.close}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showBackToTop && (
+          <motion.button
+            onClick={() =>
+              window.scrollTo({
+                top: 0,
+                behavior: 'smooth',
+              })
+            }
+            className="fixed bottom-6 right-6 z-40 rounded-full bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-xl shadow-blue-200 transition hover:bg-blue-700"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 18 }}
+          >
+            ↑ {t.common.backToTop}
+          </motion.button>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
+export default App
