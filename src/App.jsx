@@ -55,7 +55,7 @@ function App() {
   const t = translations[language]
 
   const cvFileName = 'M-Yahya-Ubaidillah-CV.pdf'
-  const cvPublicPath = portfolioData?.cv?.publicPath || `/cv/${cvFileName}`
+  const cvPublicPath = portfolioData?.cv?.publicPath || `/${cvFileName}`
   const cvLabel = t?.hero?.downloadCv || 'Unduh CV'
   const cvLabe2 = t?.contact?.downloadCv || 'Unduh CV'
 

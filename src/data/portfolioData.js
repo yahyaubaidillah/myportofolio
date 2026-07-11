@@ -288,6 +288,6 @@ export const portfolioData = {
   },
   cv: {
     fileName: 'M-Yahya-Ubaidillah-CV.pdf',
-    publicPath: '/cv/M-Yahya-Ubaidillah-CV.pdf',
+    publicPath: '/M-Yahya-Ubaidillah-CV.pdf',
   },
 }
