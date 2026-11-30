@@ -689,7 +689,7 @@ function App() {
                           src={project.image}
                           alt={`${project.title} dashboard screenshot`}
                           loading="lazy"
-                          className="mb-5 aspect-video w-full rounded-2xl border border-slate-100 object-cover object-top"
+                          className="mb-5 aspect-video w-full rounded-2xl border border-slate-100 bg-slate-100 object-contain object-center"
                         />
                       )}
                       <div className="flex items-start justify-between gap-4">
@@ -854,7 +854,7 @@ function App() {
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-5xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl sm:p-8"
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
@@ -879,15 +879,7 @@ function App() {
                 </button>
               </div>
 
-              {selectedProject.image && (
-                <img
-                  src={selectedProject.image}
-                  alt={`${selectedProject.title} dashboard screenshot`}
-                  className="mt-6 max-h-[340px] w-full rounded-2xl border border-slate-100 object-cover object-top"
-                />
-              )}
-
-              <div className="mt-6 space-y-6">
+              <div className="mt-6 space-y-7">
                 <div>
                   <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
                     {t.projects.overview}
@@ -897,34 +889,110 @@ function App() {
                   </p>
                 </div>
 
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
-                    {t.projects.role}
-                  </p>
-                  <p className="mt-3 text-slate-700">
-                    {selectedProject.role[language]}
-                  </p>
-                </div>
+                {selectedProject.features?.[language]?.length > 0 && (
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                      {t.projects.featuresTitle}
+                    </p>
+                    <ul className="mt-4 grid gap-3 sm:grid-cols-2">
+                      {selectedProject.features[language].map((feature) => (
+                        <li
+                          key={feature}
+                          className="flex items-start gap-3 rounded-2xl border border-slate-100 bg-slate-50 px-4 py-3 text-sm leading-6 text-slate-700"
+                        >
+                          <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-blue-600" />
+                          <span>{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
 
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
-                    {t.projects.technologies}
-                  </p>
-                  <div className="mt-3 flex flex-wrap gap-3">
-                    {selectedProject.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-sm font-medium text-blue-700"
-                      >
-                        {tech}
-                      </span>
-                    ))}
+                {selectedProject.gallery?.length > 0 && (
+                  <div>
+                    <div className="flex flex-wrap items-end justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                          {t.projects.galleryTitle}
+                        </p>
+                        <p className="mt-2 text-sm text-slate-500">
+                          {selectedProject.gallery.length} {language === 'id' ? 'tampilan fitur' : 'feature views'}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-4 grid gap-5 sm:grid-cols-2">
+                      {selectedProject.gallery.map((screenshot) => (
+                        <a
+                          key={screenshot.src}
+                          href={screenshot.src}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg"
+                          title={language === 'id' ? 'Buka screenshot ukuran penuh' : 'Open full-size screenshot'}
+                        >
+                          <div className="aspect-video overflow-hidden bg-slate-100">
+                            <img
+                              src={screenshot.src}
+                              alt={screenshot.title[language]}
+                              loading="lazy"
+                              className="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                            />
+                          </div>
+                          <div className="p-4">
+                            <h4 className="font-semibold text-slate-900">
+                              {screenshot.title[language]}
+                            </h4>
+                            <p className="mt-2 text-sm leading-6 text-slate-600">
+                              {screenshot.description[language]}
+                            </p>
+                          </div>
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                      {t.projects.role}
+                    </p>
+                    <p className="mt-3 text-slate-700">
+                      {selectedProject.role[language]}
+                    </p>
+                  </div>
+
+                  <div>
+                    <p className="text-sm font-semibold uppercase tracking-wide text-blue-600">
+                      {t.projects.technologies}
+                    </p>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {selectedProject.technologies.map((tech) => (
+                        <span
+                          key={tech}
+                          className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
                   </div>
                 </div>
               </div>
 
+              {selectedProject.demoNotice && (
+                <div className="mt-6 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+                  <p className="text-sm font-semibold text-blue-900">
+                    {t.projects.demoNoticeTitle}
+                  </p>
+                  <p className="mt-2 text-sm leading-7 text-blue-900/80">
+                    {selectedProject.demoNotice[language]}
+                  </p>
+                </div>
+              )}
+
               {selectedProject.sourceNote && (
-                <p className="mt-6 rounded-2xl bg-slate-50 p-4 text-sm leading-7 text-slate-600">
+                <p className="mt-4 rounded-2xl bg-slate-50 p-4 text-sm leading-7 text-slate-600">
                   {selectedProject.sourceNote[language]}
                 </p>
               )}

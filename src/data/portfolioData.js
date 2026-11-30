@@ -191,16 +191,36 @@ export const portfolioData = {
         en: 'Web Application · Portfolio Demo',
       },
       description: {
-        id: 'Aplikasi web untuk mencatat rencana kerja harian, memantau pelaksanaan pekerjaan, mengelola evidence sebelum dan sesudah pekerjaan, serta menyajikan analitik produktivitas pegawai dan tim.',
-        en: 'A web application for recording daily work plans, tracking task execution, managing before-and-after work evidence, and presenting employee and team productivity analytics.',
+        id: 'Aplikasi web yang dikembangkan untuk mendukung monitoring aktivitas dan kinerja pegawai di lingkungan Infranexia by Telkom Indonesia. WORKLOG mengintegrasikan pencatatan pekerjaan harian, pelacakan progres, dokumentasi evidence, target aktivitas, dan analitik produktivitas pegawai serta tim.',
+        en: 'A web application developed to support employee activity and performance monitoring within the Infranexia by Telkom Indonesia work environment. WORKLOG brings together daily work logging, progress tracking, evidence documentation, activity targets, and employee and team productivity analytics.',
       },
       detail: {
-        id: 'WORKLOG dikembangkan sebagai proyek portofolio full-stack untuk mendemonstrasikan alur kerja pegawai dan administrator. Pegawai dapat mengelola workday, mencatat pekerjaan, memperbarui status dan frekuensi realisasi, menambahkan catatan hasil atau hambatan, serta mengunggah evidence berdasarkan tahap pekerjaan. Administrator dapat memantau aktivitas tim, meninjau evidence, mengelola data pegawai dan target aktivitas, serta melihat analitik produktivitas. Data aplikasi disimpan pada Supabase/PostgreSQL dengan Row Level Security (RLS). Project ini dipublikasikan sebagai demo portofolio; data dan akun demo tidak merepresentasikan data operasional perusahaan.',
-        en: 'WORKLOG was developed as a full-stack portfolio project to demonstrate employee and administrator workflows. Employees can manage workdays, record tasks, update status and completion frequency, add outcome or blocker notes, and upload evidence by work stage. Administrators can monitor team activities, review evidence, manage employee records and activity targets, and view productivity analytics. Application data is stored in Supabase/PostgreSQL with Row Level Security (RLS). This project is published as a portfolio demo; demo accounts and data do not represent real company operations.',
+        id: 'WORKLOG dirancang untuk membantu pegawai dan administrator mengelola siklus kerja secara lebih terstruktur. Pada sisi pegawai, fitur mencakup check-in harian, penyusunan pekerjaan, pembaruan status, pencatatan frekuensi realisasi, timer atau durasi manual, catatan hasil dan kendala, serta unggah evidence berdasarkan tahap sebelum dan sesudah pekerjaan. Pada sisi administrator, fitur mencakup monitoring tim dengan filter periode, pegawai, divisi, kategori, dan status; pengelolaan pegawai dan target aktivitas; peninjauan evidence; analitik produktivitas; riwayat aktivitas dan audit trail; serta pengaturan notifikasi dan pengingat. Data aplikasi dikelola menggunakan Supabase/PostgreSQL dengan Row Level Security (RLS). Versi yang ditampilkan di website portofolio ini merupakan demo untuk eksplorasi fitur. Akun dan data demo bukan data operasional perusahaan.',
+        en: 'WORKLOG is designed to help employees and administrators manage the work cycle in a structured way. Employee features include daily check-in, task planning, status updates, completion-frequency recording, timer or manual duration entry, outcome and blocker notes, and evidence uploads for before-and-after work stages. Administrator features include team monitoring with period, employee, division, category, and status filters; employee and activity-target management; evidence review; productivity analytics; activity history and audit trail; and notification and reminder settings. Application data is managed with Supabase/PostgreSQL and Row Level Security (RLS). The version presented on this portfolio website is a feature-demo environment. Demo accounts and data are not company operational records.',
       },
       role: {
-        id: 'Full-Stack Developer · Proyek Mandiri',
-        en: 'Full-Stack Developer · Independent Project',
+        id: 'Full-Stack Developer · Pengembangan Proyek',
+        en: 'Full-Stack Developer · Project Development',
+      },
+      features: {
+        id: [
+          "Pencatatan pekerjaan harian, check-in, dan penutupan hari kerja.",
+          "Pelacakan status, progres, frekuensi realisasi, serta durasi dengan timer atau input manual.",
+          "Dokumentasi evidence sebelum dan sesudah pekerjaan.",
+          "Pengaturan target aktivitas berdasarkan periode dan frekuensi.",
+          "Dashboard monitoring tim dan analitik produktivitas pegawai.",
+          "Pengelolaan pegawai, riwayat aktivitas, dan audit trail.",
+          "Notifikasi push serta pengingat otomatis sesuai preferensi perangkat.",
+        ],
+        en: [
+          "Daily work recording, check-in, and end-of-day workflow.",
+          "Status, progress, completion frequency, and duration tracking using timers or manual input.",
+          "Before-and-after work evidence documentation.",
+          "Activity targets configured by period and frequency.",
+          "Team monitoring dashboard and employee productivity analytics.",
+          "Employee management, activity history, and audit trail.",
+          "Push notifications and automated reminders based on device preferences.",
+        ],
       },
       technologies: [
         'Next.js 16',
@@ -208,16 +228,134 @@ export const portfolioData = {
         'TypeScript',
         'Supabase',
         'PostgreSQL',
-        'Tailwind CSS',
+        'Tailwind CSS 4',
         'Recharts',
         'Web Push',
+        'jsPDF',
+        'XLSX',
         'Vercel',
       ],
       demoUrl: 'https://worklog-infranexia.vercel.app/',
-      image: '/worklog-analytics.webp',
+      image: '/projects/worklog/05-worklog-admin-team-monitoring.png',
+      gallery: [
+        {
+          src: '/projects/worklog/01-worklog-daily-work-employee.png',
+          title: {
+            id: "Workspace pekerjaan harian pegawai",
+            en: "Employee daily work workspace",
+          },
+          description: {
+            id: "Ringkasan aktivitas, daftar pekerjaan, check-in, timer, dan penutupan hari kerja.",
+            en: "Activity summary, task list, check-in, timer, and end-of-day controls.",
+          },
+        },
+        {
+          src: '/projects/worklog/02-worklog-evidence-before-after-employee.png',
+          title: {
+            id: "Dokumentasi evidence pekerjaan",
+            en: "Work evidence documentation",
+          },
+          description: {
+            id: "Peninjauan evidence sebelum dan sesudah pekerjaan berdasarkan pegawai dan periode.",
+            en: "Review before-and-after work evidence by employee and reporting period.",
+          },
+        },
+        {
+          src: '/projects/worklog/03-worklog-employee-evidence-upload.png',
+          title: {
+            id: "Unggah evidence oleh pegawai",
+            en: "Employee evidence upload",
+          },
+          description: {
+            id: "Pegawai dapat melampirkan dokumentasi pada tahap sebelum dan sesudah pekerjaan.",
+            en: "Employees can attach documentation before and after completing a task.",
+          },
+        },
+        {
+          src: '/projects/worklog/04-worklog-employee-analytics.png',
+          title: {
+            id: "Analitik pekerjaan individu",
+            en: "Individual work analytics",
+          },
+          description: {
+            id: "Visualisasi frekuensi, durasi, penyelesaian pekerjaan, dan perbandingan target dengan realisasi.",
+            en: "Visualizes frequency, duration, completion, and target-versus-actual activity.",
+          },
+        },
+        {
+          src: '/projects/worklog/05-worklog-admin-team-monitoring.png',
+          title: {
+            id: "Dashboard monitoring tim",
+            en: "Team monitoring dashboard",
+          },
+          description: {
+            id: "Administrator memantau aktivitas, status pekerjaan, durasi, dan ringkasan produktivitas tim.",
+            en: "Administrators monitor activities, work statuses, durations, and team productivity.",
+          },
+        },
+        {
+          src: '/projects/worklog/06B-worklog-admin-employee-performance-activity.png',
+          title: {
+            id: "Analitik kinerja pegawai",
+            en: "Employee performance analytics",
+          },
+          description: {
+            id: "Perbandingan kinerja pegawai, tren realisasi, durasi, dan catatan pekerjaan terbaru.",
+            en: "Compares employee performance, completion trends, durations, and recent work records.",
+          },
+        },
+        {
+          src: '/projects/worklog/07-worklog-admin-employee-management.png',
+          title: {
+            id: "Pengelolaan data pegawai",
+            en: "Employee management",
+          },
+          description: {
+            id: "Pengelolaan informasi pegawai, departemen, jabatan, role, dan status akun.",
+            en: "Manage employee information, departments, positions, roles, and account status.",
+          },
+        },
+        {
+          src: '/projects/worklog/08-worklog-admin-target-activity-management.png',
+          title: {
+            id: "Pengaturan target aktivitas",
+            en: "Activity target management",
+          },
+          description: {
+            id: "Administrator menentukan periode, frekuensi target, dan estimasi durasi aktivitas.",
+            en: "Administrators define activity periods, target frequency, and estimated duration.",
+          },
+        },
+        {
+          src: '/projects/worklog/09-worklog-admin-activity-history-audit-trail.png',
+          title: {
+            id: "Riwayat aktivitas dan audit trail",
+            en: "Activity history and audit trail",
+          },
+          description: {
+            id: "Riwayat perubahan data, penambahan, dan penghapusan untuk mendukung penelusuran aktivitas.",
+            en: "Track data changes, additions, and deletions to support activity traceability.",
+          },
+        },
+        {
+          src: '/projects/worklog/10-worklog-notification-settings.png',
+          title: {
+            id: "Pengaturan notifikasi dan pengingat",
+            en: "Notification and reminder settings",
+          },
+          description: {
+            id: "Preferensi perangkat, push notification, suara, getaran, dan jadwal pengingat otomatis.",
+            en: "Device preferences, push notifications, sound, vibration, and automated reminder schedules.",
+          },
+        },
+      ],
+      demoNotice: {
+        id: 'Demo portofolio: gunakan akun dan data demonstrasi. Tampilan ini tidak dimaksudkan untuk menampilkan data operasional atau informasi internal perusahaan.',
+        en: 'Portfolio demo: use the demonstration accounts and data. This environment is not intended to expose company operational data or internal information.',
+      },
       sourceNote: {
-        id: 'Repository source code saat ini bersifat privat. Informasi teknis dan detail implementasi dapat dibagikan atas permintaan.',
-        en: 'The source-code repository is currently private. Technical information and implementation details can be shared upon request.',
+        id: 'Repository source code WORKLOG saat ini bersifat privat. Detail teknis dan implementasi dapat dibagikan atas permintaan.',
+        en: 'The WORKLOG source-code repository is currently private. Technical and implementation details can be shared upon request.',
       },
     },
     {

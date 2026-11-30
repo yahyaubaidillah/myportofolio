@@ -1,8 +1,59 @@
-# Personal Portfolio — M. Yahya Ubaidillah
+# M. Yahya Ubaidillah — Personal Portfolio
 
-A bilingual personal portfolio website built with React and Vite. The site presents professional experience, education, skills, selected projects, and contact information in Indonesian and English.
+A bilingual personal portfolio website built with React and Vite. It presents professional experience, education, technical skills, selected applications and research, and contact information in Indonesian and English.
 
-## Tech Stack
+## Featured Project: WORKLOG
+
+**WORKLOG — Employee Activity & Performance Monitoring** is a web application developed to support employee activity and performance monitoring within the **Infranexia by Telkom Indonesia** work environment.
+
+The public portfolio deployment is a **demo environment** for exploring the product workflow and interface. Demo accounts and sample records are not company operational data.
+
+- **Live demo:** https://worklog-infranexia.vercel.app/
+- **Portfolio role:** Full-Stack Developer / Project Development
+- **Primary workflows:** employee daily work, check-in, progress and duration tracking, before-and-after evidence, activity targets, team monitoring, employee management, productivity analytics, activity history/audit trail, and notifications.
+- **WORKLOG source repository:** private.
+
+### WORKLOG technology stack
+
+- Next.js 16 and React 19
+- TypeScript
+- Supabase and PostgreSQL
+- Row Level Security (RLS)
+- Tailwind CSS 4
+- Recharts
+- Web Push
+- jsPDF and XLSX
+- Vercel
+
+### WORKLOG screenshot gallery
+
+The project-detail modal displays the following screenshots from `public/projects/worklog/`:
+
+| File | Showcase |
+| --- | --- |
+| `01-worklog-daily-work-employee.png` | Employee daily work workspace |
+| `02-worklog-evidence-before-after-employee.png` | Before-and-after evidence review |
+| `03-worklog-employee-evidence-upload.png` | Employee evidence upload workflow |
+| `04-worklog-employee-analytics.png` | Individual work analytics |
+| `05-worklog-admin-team-monitoring.png` | Administrator team monitoring dashboard |
+| `06B-worklog-admin-employee-performance-activity.png` | Employee performance and activity analytics |
+| `07-worklog-admin-employee-management.png` | Employee management |
+| `08-worklog-admin-target-activity-management.png` | Activity target management |
+| `09-worklog-admin-activity-history-audit-trail.png` | Activity history and audit trail |
+| `10-worklog-notification-settings.png` | Notification and reminder settings |
+
+## Portfolio features
+
+- Indonesian / English language switch with saved preference
+- Responsive navigation and portfolio sections
+- Professional profile, education, experience, and skills
+- Project category filters and animated project-detail modal
+- Project screenshot galleries with bilingual captions
+- Live demo links
+- Downloadable CV
+- Responsive layout and motion effects
+
+## Tech stack — Portfolio website
 
 - React 19
 - Vite 8
@@ -11,41 +62,31 @@ A bilingual personal portfolio website built with React and Vite. The site prese
 - Framer Motion
 - Lucide React
 
-## Features
-
-- Indonesian / English language switch with saved preference
-- Responsive portfolio sections: profile, about, education, experience, skills, projects, and contact
-- Project category filters and project-detail modal
-- Project-specific live demo links
-- Downloadable CV
-- Motion effects and responsive navigation
-
-## Featured Project: WORKLOG
-
-**WORKLOG — Employee Activity & Performance Monitoring** is presented as a portfolio demo.
-
-- Live demo: https://worklog-infranexia.vercel.app/
-- Project focus: daily work planning, work-item tracking, evidence documentation, employee/team monitoring, and productivity analytics
-- Stack: Next.js, React, TypeScript, Supabase/PostgreSQL, Tailwind CSS, Recharts, and Vercel
-- The WORKLOG source repository is currently private. Demo data is not intended to represent real company operations.
-
-## Project Structure
+## Project structure
 
 ```text
 public/
+  projects/
+    worklog/
+      01-worklog-daily-work-employee.png
+      02-worklog-evidence-before-after-employee.png
+      03-worklog-employee-evidence-upload.png
+      04-worklog-employee-analytics.png
+      05-worklog-admin-team-monitoring.png
+      06B-worklog-admin-employee-performance-activity.png
+      07-worklog-admin-employee-management.png
+      08-worklog-admin-target-activity-management.png
+      09-worklog-admin-activity-history-audit-trail.png
+      10-worklog-notification-settings.png
   M-Yahya-Ubaidillah-CV.pdf
-  worklog-analytics.webp
 src/
   assets/
   context/
-    LanguageContext.jsx
   data/
     portfolioData.js
     translations.js
   hooks/
-    useLanguage.js
   App.jsx
-  App.css
   index.css
   main.jsx
 index.html
@@ -53,9 +94,9 @@ vite.config.js
 package.json
 ```
 
-## Run Locally
+## Run locally
 
-Requirements: Node.js 22.12+ (or a compatible supported LTS release), and npm.
+Requirements: Node.js 22.12+ (or a compatible supported LTS release) and npm.
 
 ```bash
 npm install
@@ -64,7 +105,7 @@ npm run dev
 
 Open the local URL printed by Vite (usually `http://localhost:5173`).
 
-## Validate and Build
+## Validate and build
 
 ```bash
 npm run lint
@@ -74,36 +115,75 @@ npm run preview
 
 The production output is generated in `dist/`.
 
-## Update Portfolio Content
+## Update portfolio content
 
-Most portfolio content is maintained in `src/data/portfolioData.js`:
+Most profile and project information is maintained in `src/data/portfolioData.js`.
 
-- Add or edit project entries in `portfolioData.projects`.
-- Use `category.id` values `application` or `research` to match the current filters.
-- Provide `description` and `detail` in both `id` and `en`.
+- Add or edit projects in `portfolioData.projects`.
+- Use `category.id` values `application` or `research` for the current project filters.
+- Provide localized `description`, `detail`, and `role` values using `id` and `en`.
 - Add `demoUrl` when a live demo is available.
-- Add `image` using a path under `public/` when a project screenshot is available.
-- Add `sourceNote` when source-code access needs an explanation.
+- Set `image` to the main project-card image under `public/`.
+- Add a `gallery` array for project screenshots. Each item uses `src`, localized `title`, and localized `description`.
+- Add `features`, `demoNotice`, or `sourceNote` when relevant.
 
-The visible labels for project actions and other interface text are in `src/data/translations.js`.
+Visible interface labels are maintained in `src/data/translations.js`.
 
 ## Deployment
 
 This project is configured as a Vite application. Connect the GitHub repository to Vercel and use the standard Vite settings:
 
+- Install command: `npm install`
 - Build command: `npm run build`
 - Output directory: `dist`
-- Install command: `npm install`
 
-Push changes to the connected production branch to trigger a deployment, after verifying the build locally.
+After updating the source, run the local validation commands and push the changes to the production branch connected to Vercel.
 
 ---
 
 # Portofolio Pribadi — M. Yahya Ubaidillah
 
-Website portofolio bilingual yang dibangun menggunakan React dan Vite untuk menampilkan pengalaman profesional, pendidikan, keahlian, proyek, dan informasi kontak dalam Bahasa Indonesia dan Bahasa Inggris.
+Website portofolio pribadi bilingual yang dibangun menggunakan React dan Vite. Website ini menampilkan profil profesional, pengalaman, pendidikan, keahlian, proyek aplikasi, riset, dan informasi kontak dalam Bahasa Indonesia dan Bahasa Inggris.
 
-## Teknologi
+## Project Unggulan: WORKLOG
+
+**WORKLOG — Employee Activity & Performance Monitoring** merupakan aplikasi web yang dikembangkan untuk mendukung monitoring aktivitas dan kinerja pegawai di lingkungan **Infranexia by Telkom Indonesia**.
+
+Deployment publik yang ditautkan pada portofolio merupakan **lingkungan demo** untuk memperlihatkan alur kerja dan antarmuka aplikasi. Akun dan data demonstrasi bukan data operasional perusahaan.
+
+- **Demo:** https://worklog-infranexia.vercel.app/
+- **Peran:** Full-Stack Developer / Pengembangan Proyek
+- **Alur utama:** pekerjaan harian pegawai, check-in, pelacakan progres dan durasi, evidence sebelum dan sesudah pekerjaan, target aktivitas, monitoring tim, pengelolaan pegawai, analitik produktivitas, riwayat aktivitas/audit trail, dan notifikasi.
+- **Repository source code WORKLOG:** privat.
+
+### Teknologi WORKLOG
+
+- Next.js 16 dan React 19
+- TypeScript
+- Supabase dan PostgreSQL
+- Row Level Security (RLS)
+- Tailwind CSS 4
+- Recharts
+- Web Push
+- jsPDF dan XLSX
+- Vercel
+
+### Galeri screenshot WORKLOG
+
+Detail project menampilkan 10 screenshot dari folder `public/projects/worklog/`, meliputi workspace pegawai, dokumentasi evidence, analitik individu, monitoring tim, pengelolaan pegawai, target aktivitas, audit trail, dan pengaturan notifikasi.
+
+## Fitur website portofolio
+
+- Pergantian Bahasa Indonesia / Inggris dengan preferensi tersimpan
+- Navigasi responsif
+- Profil, pendidikan, pengalaman, dan keahlian
+- Filter kategori proyek dan modal detail proyek
+- Galeri screenshot proyek dengan keterangan bilingual
+- Tautan demo langsung
+- Unduh CV
+- Layout responsif dan animasi antarseksi
+
+## Teknologi website portofolio
 
 - React 19
 - Vite 8
@@ -112,25 +192,7 @@ Website portofolio bilingual yang dibangun menggunakan React dan Vite untuk mena
 - Framer Motion
 - Lucide React
 
-## Fitur
-
-- Pergantian Bahasa Indonesia / Inggris dengan preferensi tersimpan
-- Bagian profil, tentang, pendidikan, pengalaman, keahlian, proyek, dan kontak
-- Filter kategori proyek dan modal detail proyek
-- Tautan live demo untuk masing-masing proyek
-- Unduh CV
-- Animasi dan navigasi responsif
-
-## Project Unggulan: WORKLOG
-
-**WORKLOG — Employee Activity & Performance Monitoring** ditampilkan sebagai demo portofolio.
-
-- Demo: https://worklog-infranexia.vercel.app/
-- Fokus: perencanaan kerja harian, pencatatan pekerjaan, dokumentasi evidence, monitoring pegawai/tim, dan analitik produktivitas
-- Teknologi: Next.js, React, TypeScript, Supabase/PostgreSQL, Tailwind CSS, Recharts, dan Vercel
-- Repository source code WORKLOG saat ini bersifat privat. Data demo tidak dimaksudkan untuk merepresentasikan operasional perusahaan yang sebenarnya.
-
-## Menjalankan Secara Lokal
+## Menjalankan secara lokal
 
 Persyaratan: Node.js 22.12+ atau versi LTS yang kompatibel dan npm.
 
@@ -147,4 +209,28 @@ npm run build
 npm run preview
 ```
 
-Konten portofolio dikelola terutama melalui `src/data/portfolioData.js`, sedangkan label antarmuka bilingual dikelola melalui `src/data/translations.js`.
+Hasil build produksi dibuat pada folder `dist/`.
+
+## Memperbarui konten portofolio
+
+Sebagian besar informasi profil dan project dikelola melalui `src/data/portfolioData.js`.
+
+- Tambahkan atau ubah project pada `portfolioData.projects`.
+- Gunakan `category.id` bernilai `application` atau `research` untuk filter yang tersedia.
+- Isi `description`, `detail`, dan `role` dalam bahasa Indonesia (`id`) dan Inggris (`en`).
+- Tambahkan `demoUrl` jika project memiliki demo yang dapat diakses.
+- Gunakan `image` untuk gambar utama kartu project dari folder `public/`.
+- Tambahkan array `gallery` untuk screenshot. Setiap item memiliki `src`, `title`, dan `description` bilingual.
+- Tambahkan `features`, `demoNotice`, atau `sourceNote` jika diperlukan.
+
+Label antarmuka bilingual dikelola melalui `src/data/translations.js`.
+
+## Deployment
+
+Website menggunakan Vite dan dapat di-deploy melalui Vercel dengan konfigurasi:
+
+- Install command: `npm install`
+- Build command: `npm run build`
+- Output directory: `dist`
+
+Sebelum push ke branch produksi yang terhubung ke Vercel, jalankan pemeriksaan dan build lokal terlebih dahulu.
