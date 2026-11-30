@@ -180,6 +180,47 @@ export const portfolioData = {
   ],
   projects: [
     {
+      id: 5,
+      title: 'WORKLOG – Employee Activity & Performance Monitoring',
+      category: {
+        id: 'application',
+        en: 'application',
+      },
+      label: {
+        id: 'Aplikasi Web · Demo Portofolio',
+        en: 'Web Application · Portfolio Demo',
+      },
+      description: {
+        id: 'Aplikasi web untuk mencatat rencana kerja harian, memantau pelaksanaan pekerjaan, mengelola evidence sebelum dan sesudah pekerjaan, serta menyajikan analitik produktivitas pegawai dan tim.',
+        en: 'A web application for recording daily work plans, tracking task execution, managing before-and-after work evidence, and presenting employee and team productivity analytics.',
+      },
+      detail: {
+        id: 'WORKLOG dikembangkan sebagai proyek portofolio full-stack untuk mendemonstrasikan alur kerja pegawai dan administrator. Pegawai dapat mengelola workday, mencatat pekerjaan, memperbarui status dan frekuensi realisasi, menambahkan catatan hasil atau hambatan, serta mengunggah evidence berdasarkan tahap pekerjaan. Administrator dapat memantau aktivitas tim, meninjau evidence, mengelola data pegawai dan target aktivitas, serta melihat analitik produktivitas. Data aplikasi disimpan pada Supabase/PostgreSQL dengan Row Level Security (RLS). Project ini dipublikasikan sebagai demo portofolio; data dan akun demo tidak merepresentasikan data operasional perusahaan.',
+        en: 'WORKLOG was developed as a full-stack portfolio project to demonstrate employee and administrator workflows. Employees can manage workdays, record tasks, update status and completion frequency, add outcome or blocker notes, and upload evidence by work stage. Administrators can monitor team activities, review evidence, manage employee records and activity targets, and view productivity analytics. Application data is stored in Supabase/PostgreSQL with Row Level Security (RLS). This project is published as a portfolio demo; demo accounts and data do not represent real company operations.',
+      },
+      role: {
+        id: 'Full-Stack Developer · Proyek Mandiri',
+        en: 'Full-Stack Developer · Independent Project',
+      },
+      technologies: [
+        'Next.js 16',
+        'React 19',
+        'TypeScript',
+        'Supabase',
+        'PostgreSQL',
+        'Tailwind CSS',
+        'Recharts',
+        'Web Push',
+        'Vercel',
+      ],
+      demoUrl: 'https://worklog-infranexia.vercel.app/',
+      image: '/worklog-analytics.webp',
+      sourceNote: {
+        id: 'Repository source code saat ini bersifat privat. Informasi teknis dan detail implementasi dapat dibagikan atas permintaan.',
+        en: 'The source-code repository is currently private. Technical information and implementation details can be shared upon request.',
+      },
+    },
+    {
       id: 1,
       title: 'Pest Control Management App',
       category: {

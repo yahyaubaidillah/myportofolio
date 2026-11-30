@@ -16,6 +16,7 @@ import {
   FlaskConical,
   Phone,
   Download,
+  ExternalLink,
 } from 'lucide-react'
 import { useLanguage } from './hooks/useLanguage'
 import { translations } from './data/translations'
@@ -683,6 +684,14 @@ function App() {
                       layout
                       className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
                     >
+                      {project.image && (
+                        <img
+                          src={project.image}
+                          alt={`${project.title} dashboard screenshot`}
+                          loading="lazy"
+                          className="mb-5 aspect-video w-full rounded-2xl border border-slate-100 object-cover object-top"
+                        />
+                      )}
                       <div className="flex items-start justify-between gap-4">
                         <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
                           {project.label[language]}
@@ -716,13 +725,26 @@ function App() {
                         ))}
                       </div>
 
-                      <button
-                        onClick={() => setSelectedProject(project)}
-                        className="mt-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
-                      >
-                        {t.projects.openDetail}
-                        <ArrowRight size={16} />
-                      </button>
+                      <div className="mt-6 flex flex-wrap gap-3">
+                        <button
+                          onClick={() => setSelectedProject(project)}
+                          className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100"
+                        >
+                          {t.projects.openDetail}
+                          <ArrowRight size={16} />
+                        </button>
+                        {project.demoUrl && (
+                          <a
+                            href={project.demoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                          >
+                            {t.projects.liveDemo}
+                            <ExternalLink size={15} />
+                          </a>
+                        )}
+                      </div>
                     </motion.div>
                   </RevealSection>
                 ))}
@@ -832,7 +854,7 @@ function App() {
             onClick={() => setSelectedProject(null)}
           >
             <motion.div
-              className="w-full max-w-2xl rounded-3xl bg-white p-6 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-white p-6 shadow-2xl"
               initial={{ opacity: 0, scale: 0.96, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.96, y: 20 }}
@@ -856,6 +878,14 @@ function App() {
                   <X size={20} />
                 </button>
               </div>
+
+              {selectedProject.image && (
+                <img
+                  src={selectedProject.image}
+                  alt={`${selectedProject.title} dashboard screenshot`}
+                  className="mt-6 max-h-[340px] w-full rounded-2xl border border-slate-100 object-cover object-top"
+                />
+              )}
 
               <div className="mt-6 space-y-6">
                 <div>
@@ -893,10 +923,29 @@ function App() {
                 </div>
               </div>
 
-              <div className="mt-8 flex justify-end">
+              {selectedProject.sourceNote && (
+                <p className="mt-6 rounded-2xl bg-slate-50 p-4 text-sm leading-7 text-slate-600">
+                  {selectedProject.sourceNote[language]}
+                </p>
+              )}
+
+              <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+                {selectedProject.demoUrl ? (
+                  <a
+                    href={selectedProject.demoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+                  >
+                    {t.projects.liveDemo}
+                    <ExternalLink size={16} />
+                  </a>
+                ) : (
+                  <span />
+                )}
                 <button
                   onClick={() => setSelectedProject(null)}
-                  className="rounded-full bg-blue-600 px-6 py-3 font-semibold text-white transition hover:bg-blue-700"
+                  className="rounded-full border border-slate-200 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   {t.projects.close}
                 </button>
