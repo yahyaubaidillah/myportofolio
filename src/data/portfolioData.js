@@ -359,6 +359,206 @@ export const portfolioData = {
       },
     },
     {
+      id: 6,
+      featured: true,
+      title: 'QE Relokasi Capex 2026 – Project Monitoring Dashboard',
+      category: {
+        id: 'dashboard',
+        en: 'dashboard',
+      },
+      label: {
+        id: 'Dashboard Web App · Monitoring Proyek',
+        en: 'Web Dashboard · Project Monitoring',
+      },
+      description: {
+        id: 'Dashboard monitoring yang mengubah spreadsheet proyek yang lebar menjadi pusat informasi interaktif—mulai dari rekap pivot dan pencarian data hingga pembaruan progres dan riwayat H-7.',
+        en: 'A monitoring dashboard that turns a wide project spreadsheet into an interactive information hub—from pivot summaries and data search to progress updates and H-7 history.',
+      },
+      detail: {
+        id: 'Saya merancang dan mengembangkan dashboard web ini secara end-to-end untuk mengubah spreadsheet proyek yang besar menjadi ruang monitoring yang lebih mudah ditelusuri. Pengguna dapat melihat ringkasan per regional, progres instalasi, dokumen NDE per batch, dan status Smile; menelusuri tabel detail dengan filter dan sortir; mengekspor data sesuai tampilan; serta memantau perubahan progres dalam rentang H-7. Pembaruan progres dilakukan melalui form dengan pilihan baku dan catatan bertanggal, sementara perubahan dicatat pada log terpisah.',
+        en: 'I designed and developed this web dashboard end-to-end to turn a large project spreadsheet into a more navigable monitoring workspace. Users can review regional summaries, installation progress, NDE documents by batch, and Smile status; explore detailed tables with filters and sorting; export the currently displayed data; and review progress changes within an H-7 window. Progress updates use a standardized form and dated comments, while changes are recorded in a separate log.',
+      },
+      contributionIntro: {
+        id: 'Kontribusi saya berfokus pada menjembatani data operasional dan kebutuhan pengguna. Saya tidak mengganti spreadsheet sumber; saya membangun lapisan dashboard agar proses monitoring yang sebelumnya tersebar dalam tabel dan rekap manual menjadi lebih terarah.',
+        en: 'My contribution focused on bridging operational data and user needs. Rather than replacing the source spreadsheet, I built a dashboard layer that makes monitoring—previously spread across tables and manual summaries—more structured and accessible.',
+      },
+      contributions: {
+        id: [
+          'Memahami struktur data dan kebutuhan monitoring untuk menentukan informasi penting yang perlu ditampilkan.',
+          'Merancang antarmuka yang memudahkan pengguna berpindah dari ringkasan regional dan status ke tabel pekerjaan yang lebih detail.',
+          'Mengembangkan alur Google Apps Script dan Google Sheets untuk pencarian, filter, sortir, ekspor, dan pembaruan progres.',
+          'Menerapkan pilihan progres baku, komentar bertanggal, verifikasi penyimpanan, serta pencatatan perubahan.',
+          'Menyediakan tampilan Riwayat Progres H-7 agar pekerjaan yang tidak menunjukkan pergerakan lebih mudah ditinjau.',
+        ],
+        en: [
+          'Reviewed the data structure and monitoring needs to identify the information users needed to see.',
+          'Designed an interface that helps users move from regional and status summaries to detailed project records.',
+          'Developed Google Apps Script and Google Sheets workflows for search, filtering, sorting, exports, and progress updates.',
+          'Implemented standardized progress options, dated comments, save verification, and change logging.',
+          'Added an H-7 Progress History view to make work items with no recent movement easier to review.',
+        ],
+      },
+      galleryTitle: {
+        id: 'Dari data mentah ke dashboard',
+        en: 'From raw data to dashboard',
+      },
+      galleryIntro: {
+        id: 'Enam tampilan berikut memperlihatkan hasil dashboard, sumber data, dan sebagian proses implementasi.',
+        en: 'These six views show the dashboard experience, its data source, and a glimpse of the implementation process.',
+      },
+      problem: {
+        id: 'Data proyek tersimpan dalam spreadsheet dengan banyak kolom. Rekap regional, batch, dan status perlu dibuat berulang secara manual; pembaruan progres dan History Progress rawan tidak seragam; serta proyek yang tidak bergerak selama tujuh hari sulit dikenali dengan cepat.',
+        en: 'Project data lived in a wide spreadsheet. Regional, batch, and status summaries had to be rebuilt manually; progress and History Progress entries could become inconsistent; and projects with no movement for seven days were difficult to identify quickly.',
+      },
+      solution: {
+        id: 'Membangun Web App Google Apps Script yang membaca data spreadsheet utama, menyajikan empat panel pivot yang dapat diklik untuk memfilter detail, menyediakan pencarian/filter/sortir dan ekspor sesuai tampilan, serta menghadirkan halaman Riwayat Progres H-7. Form edit menggunakan 14 opsi progres baku, memberi stempel tanggal pada komentar, memverifikasi hasil simpan dengan membaca ulang sel, dan menulis jejak perubahan ke tab log terpisah.',
+        en: 'Built a Google Apps Script web app that reads the main spreadsheet, presents four clickable pivot panels that filter the detail table, provides search/filter/sort and view-matched exports, and adds an H-7 Progress History page. The edit form uses 14 standardized progress options, timestamps comments, verifies saved values by reading the cell back, and writes a change trail to a separate log tab.',
+      },
+      architecture: {
+        id: 'Browser (HTML/CSS/JavaScript) → Google Apps Script Web App → Spreadsheet utama untuk data proyek + Spreadsheet mirror untuk data pendukung dan riwayat perubahan.',
+        en: 'Browser (HTML/CSS/JavaScript) → Google Apps Script Web App → Main spreadsheet for project data + mirror spreadsheet for supporting data and change history.',
+      },
+      challenges: {
+        id: [
+          'Header dicari secara dinamis pada 30 baris pertama agar dashboard tidak bergantung pada posisi header yang tetap.',
+          'Pilihan progres dibatasi pada 14 opsi baku dan tetap mengikuti validasi sel sumber.',
+          'Komentar terbaru disisipkan di bagian teratas dengan stempel tanggal YYMMDD.',
+          'Penyimpanan diverifikasi menggunakan SpreadsheetApp.flush() dan pembacaan ulang nilai sel.',
+          'Data utama dipisahkan dari log dan data pendukung melalui spreadsheet mirror.',
+        ],
+        en: [
+          'Headers are detected dynamically within the first 30 rows so the dashboard does not depend on a fixed header position.',
+          'Progress choices are limited to 14 standardized options and retain the source-cell validation rules.',
+          'The latest comment is inserted at the top with a YYMMDD date stamp.',
+          'Writes are verified with SpreadsheetApp.flush() followed by a read-back of the cell value.',
+          'Primary project data is kept separate from logs and supporting data using a mirror spreadsheet.',
+        ],
+      },
+      outcomes: {
+        id: [
+          'Rekap regional, progres, dokumen NDE, dan status Smile tersedia dalam satu antarmuka.',
+          'Proyek yang tidak menunjukkan perubahan dalam tujuh hari lebih mudah ditemukan.',
+          'Format komentar progres lebih konsisten dan perubahan dapat ditelusuri melalui log.',
+          'Data dapat diekspor sesuai filter dan sortir yang sedang digunakan.',
+        ],
+        en: [
+          'Regional, progress, NDE document, and Smile status summaries are available in one interface.',
+          'Projects with no progress movement in seven days are easier to identify.',
+          'Progress comments follow a more consistent format and changes can be traced through a log.',
+          'Data can be exported according to the active filters and sorting.',
+        ],
+      },
+      role: {
+        id: 'Perancang & Pengembang End-to-End',
+        en: 'End-to-End Designer & Developer',
+      },
+      features: {
+        id: [
+          'Empat panel pivot: P1 Ringkasan per Regional, P2 Monitoring Progres, P3 Dokumen NDE per Batch, dan P6 Status Smile.',
+          'Klik nilai pada panel pivot untuk memfilter tabel detail secara langsung.',
+          'Pencarian, filter, dan sortir tabel berdasarkan kolom-kolom kunci proyek.',
+          'Ekspor CSV dan Excel mengikuti data yang sedang tampil setelah filter dan sortir.',
+          'Riwayat Progres H-7 mengecualikan status Closed, Drop, NA (termasuk N/A, #N/A, dan tanda hubung), serta data kosong.',
+          'Form edit progres dengan 14 pilihan baku, komentar bertanggal, verifikasi simpan, dan log perubahan.',
+        ],
+        en: [
+          'Four pivot panels: Regional Summary, Installation Progress Monitoring, NDE Documents by Batch, and Smile Status.',
+          'Click pivot values to filter the detail table immediately.',
+          'Search, filter, and sort project details using key columns.',
+          'CSV and Excel exports reflect the currently displayed filtered and sorted data.',
+          'H-7 Progress History excludes Closed, Drop, NA (including N/A, #N/A, and hyphen entries), and blank statuses.',
+          'Progress edit form with 14 standardized options, dated comments, save verification, and change logging.',
+        ],
+      },
+      technologies: [
+        'Google Apps Script',
+        'Google Sheets',
+        'HTML',
+        'CSS',
+        'JavaScript',
+        'SpreadsheetApp',
+        'CSV / Excel Export',
+      ],
+      demoUrl: 'https://script.google.com/macros/s/AKfycbwIe19RFqDbZh7_buPHbkXv3vBRqftAcpSAoGwgdF2NLauNtiOeM5dIMluzNGyDckec/exec',
+      image: '/projects/qe-relokasi-capex/01-dashboard-overview-macos.png',
+      gallery: [
+        {
+          src: '/projects/qe-relokasi-capex/01-dashboard-overview-macos.png',
+          title: {
+            id: 'Dashboard operasional',
+            en: 'Operational dashboard',
+          },
+          description: {
+            id: 'Ringkasan KPI, filter data, distribusi status AISS, dan progres instalasi.',
+            en: 'KPI summary, data filters, AISS status distribution, and installation progress.',
+          },
+        },
+        {
+          src: '/projects/qe-relokasi-capex/02-pivot-dashboard-macos.png',
+          title: {
+            id: 'Rekap pivot interaktif',
+            en: 'Interactive pivot summaries',
+          },
+          description: {
+            id: 'Empat panel ringkasan regional, progres instalasi, dokumen NDE per batch, dan status Smile.',
+            en: 'Four summary panels for regional data, installation progress, NDE documents by batch, and Smile status.',
+          },
+        },
+        {
+          src: '/projects/qe-relokasi-capex/03-project-detail-macos.png',
+          title: {
+            id: 'Daftar pekerjaan dan export',
+            en: 'Project list and exports',
+          },
+          description: {
+            id: 'Tabel pekerjaan dengan status, riwayat progres, serta ekspor CSV dan Excel.',
+            en: 'Project table with statuses, progress history, and CSV/Excel export actions.',
+          },
+        },
+        {
+          src: '/projects/qe-relokasi-capex/04-progress-history-h7-macos.png',
+          title: {
+            id: 'Riwayat progres H-7',
+            en: 'H-7 progress history',
+          },
+          description: {
+            id: 'Monitoring perubahan progres tujuh hari, komentar terakhir, filter, dan akses edit.',
+            en: 'Seven-day progress changes, latest comments, filters, and edit access.',
+          },
+        },
+        {
+          src: '/projects/qe-relokasi-capex/05-apps-script-implementation-macos.png',
+          title: {
+            id: 'Implementasi Google Apps Script',
+            en: 'Google Apps Script implementation',
+          },
+          description: {
+            id: 'Cuplikan editor memperlihatkan struktur file dan sebagian kode untuk antarmuka, dashboard, sinkronisasi, serta riwayat progres.',
+            en: 'The editor view shows the project file structure and a portion of the code for the interface, dashboard, synchronization, and progress history.',
+          },
+        },
+        {
+          src: '/projects/qe-relokasi-capex/06-google-sheets-source-data-macos.png',
+          title: {
+            id: 'Struktur data sumber di Google Sheets',
+            en: 'Google Sheets source data structure',
+          },
+          description: {
+            id: 'Tampilan spreadsheet sumber memperlihatkan struktur kolom identitas pekerjaan, wilayah, status, dan referensi dokumen. Nilai operasional tertentu disamarkan.',
+            en: 'The source spreadsheet shows the structure of project identifiers, regions, statuses, and document references. Selected operational values are obscured.',
+          },
+        },
+      ],
+      demoNotice: {
+        id: 'Web App ini dibuat untuk kebutuhan monitoring internal dan terhubung dengan spreadsheet proyek. Sebelum tautan demo dibagikan secara publik, pastikan izin akses Google, isi data, dan persetujuan publikasi sudah diperiksa. Gunakan data dummy apabila diperlukan.',
+        en: 'This web app was built for internal monitoring and is connected to project spreadsheets. Before sharing the demo link publicly, verify Google access permissions, displayed data, and publication approval. Use dummy data where needed.',
+      },
+      sourceNote: {
+        id: 'Sebagian identitas, ID pekerjaan, nama LOP, referensi dokumen, nilai finansial, dan komentar operasional pada screenshot telah disamarkan. Gambar editor Apps Script merupakan cuplikan implementasi, bukan paket source code lengkap. Dampak dijelaskan secara kualitatif tanpa klaim penghematan waktu atau peningkatan produktivitas yang belum diukur.',
+        en: 'Selected identities, project IDs, LOP names, document references, financial values, and operational comments have been obscured in the screenshots. The Apps Script editor image is an implementation glimpse, not a complete source-code package. Outcomes are described qualitatively without unmeasured time-saving or productivity claims.',
+      },
+    },
+    {
       id: 1,
       title: 'Pest Control Management App',
       category: {
