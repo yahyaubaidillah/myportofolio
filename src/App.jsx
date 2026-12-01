@@ -26,9 +26,10 @@ import aboutPhoto2 from './assets/images/foto2.jpg'
 import headerLogo from './assets/images/icon.png'
 
 
-function RevealSection({ children, delay = 0 }) {
+function RevealSection({ children, delay = 0, className = '' }) {
   return (
     <motion.div
+      className={className}
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
@@ -678,94 +679,106 @@ function App() {
                 {t.projects.empty}
               </div>
             ) : (
-              <div className="grid gap-6 md:grid-cols-2">
+              <div className="grid items-stretch gap-6 md:grid-cols-2">
                 {filteredProjects.map((project, index) => (
-                  <RevealSection key={project.id} delay={index * 0.06}>
-                    <motion.div
+                  <RevealSection
+                    key={project.id}
+                    delay={index * 0.06}
+                    className="h-full"
+                  >
+                    <motion.article
                       layout
-                      className={`${project.featured ? 'md:col-span-2 overflow-hidden border-blue-100 bg-gradient-to-br from-white via-white to-blue-50/70' : 'border-slate-200 bg-white p-6'} rounded-3xl border shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-blue-100/60`}
+                      className="group flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-100/60"
                     >
-                      {project.featured ? (
-                        <div className="grid items-stretch md:grid-cols-[0.88fr_1.12fr]">
-                          <div className="flex flex-col justify-center p-6 sm:p-8">
-                            <div className="flex flex-wrap items-center gap-2">
-                              <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
-                                {project.label[language]}
-                              </span>
-                              <span className="rounded-full bg-slate-900 px-3 py-1 text-xs font-semibold text-white">
-                                {language === 'id' ? 'Studi Kasus' : 'Case Study'}
-                              </span>
-                            </div>
-                            <h3 className="mt-5 text-2xl font-bold leading-tight text-slate-950 sm:text-3xl">
-                              {project.title}
-                            </h3>
-                            <p className="mt-4 max-w-2xl leading-7 text-slate-600">
-                              {project.description[language]}
-                            </p>
-                            <div className="mt-5 flex flex-wrap gap-2">
-                              {project.technologies.slice(0, 5).map((tech) => (
-                                <span key={tech} className="rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-600">
-                                  {tech}
-                                </span>
-                              ))}
-                              {project.technologies.length > 5 && (
-                                <span className="rounded-full border border-slate-200 bg-white/90 px-3 py-1.5 text-xs font-medium text-slate-500">
-                                  +{project.technologies.length - 5}
-                                </span>
+                      <div className="relative aspect-video w-full overflow-hidden border-b border-slate-100 bg-gradient-to-br from-slate-100 via-white to-blue-50">
+                        {project.image ? (
+                          <img
+                            src={project.image}
+                            alt={`${project.title} project preview`}
+                            loading="lazy"
+                            className="h-full w-full object-contain p-2 transition duration-500 group-hover:scale-[1.015] sm:p-3"
+                          />
+                        ) : (
+                          <div className="flex h-full w-full flex-col items-center justify-center gap-3 text-blue-700">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-blue-100 bg-white shadow-sm">
+                              {project.category.id === 'research' ? (
+                                <FlaskConical size={28} />
+                              ) : (
+                                <FolderKanban size={28} />
                               )}
                             </div>
-                            <div className="mt-7 flex flex-wrap gap-3">
-                              <button onClick={() => setSelectedProject(project)} className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
-                                {t.projects.openDetail}<ArrowRight size={16} />
-                              </button>
-                              {project.demoUrl && (
-                                <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:border-blue-200 hover:text-blue-700">
-                                  {t.projects.liveDemo}<ExternalLink size={15} />
-                                </a>
-                              )}
-                            </div>
-                          </div>
-                          <div className="relative flex min-h-[270px] items-center overflow-hidden bg-slate-100 p-4 sm:p-6">
-                            <div className="absolute inset-0 bg-gradient-to-br from-blue-100/70 via-slate-100 to-rose-100/70" />
-                            <div className="relative w-full overflow-hidden rounded-2xl border border-white/80 bg-white shadow-2xl shadow-slate-900/15 ring-1 ring-slate-900/5">
-                              <img src={project.image} alt={`${project.title} dashboard preview`} loading="lazy" className="aspect-[16/10] w-full object-cover object-center transition duration-500 hover:scale-[1.015]" />
-                            </div>
-                            <span className="absolute bottom-7 left-7 rounded-full border border-white/70 bg-slate-950/75 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-white backdrop-blur">
-                              Project monitoring
+                            <span className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+                              {language === 'id' ? 'Pratinjau Proyek' : 'Project Preview'}
                             </span>
                           </div>
+                        )}
+                      </div>
+
+                      <div className="flex flex-1 flex-col p-6">
+                        <div className="flex min-h-7 flex-wrap items-center justify-between gap-3">
+                          <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                            {project.label[language]}
+                          </span>
+                          <span className="text-xs font-medium capitalize text-slate-400">
+                            {project.category[language]}
+                          </span>
                         </div>
-                      ) : (
-                        <>
-                          {project.image && (
-                            <img src={project.image} alt={`${project.title} dashboard screenshot`} loading="lazy" className="mb-5 aspect-video w-full rounded-2xl border border-slate-100 bg-slate-100 object-contain object-center" />
+
+                        <h3 className="mt-4 min-h-[3.5rem] text-xl font-bold leading-snug text-slate-900">
+                          {project.title}
+                        </h3>
+
+                        <p
+                          className="mt-3 min-h-[7rem] leading-7 text-slate-600"
+                          style={{
+                            display: '-webkit-box',
+                            WebkitBoxOrient: 'vertical',
+                            WebkitLineClamp: 4,
+                            overflow: 'hidden',
+                          }}
+                        >
+                          {project.description[language]}
+                        </p>
+
+                        <div className="mt-5 flex min-h-[4.5rem] flex-wrap content-start gap-2">
+                          {project.technologies.slice(0, 6).map((tech) => (
+                            <span
+                              key={tech}
+                              className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600"
+                            >
+                              {tech}
+                            </span>
+                          ))}
+                          {project.technologies.length > 6 && (
+                            <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-500">
+                              +{project.technologies.length - 6}
+                            </span>
                           )}
-                          <div className="flex items-start justify-between gap-4">
-                            <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">{project.label[language]}</span>
-                            <div className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-slate-50 text-blue-700">
-                              {project.category.id === 'research' ? <FlaskConical size={20} /> : <FolderKanban size={20} />}
-                            </div>
-                          </div>
-                          <h3 className="mt-5 text-xl font-semibold text-slate-900">{project.title}</h3>
-                          <p className="mt-4 leading-7 text-slate-600">{project.description[language]}</p>
-                          <div className="mt-5 flex flex-wrap gap-2">
-                            {project.technologies.map((tech) => (
-                              <span key={tech} className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-600">{tech}</span>
-                            ))}
-                          </div>
-                          <div className="mt-6 flex flex-wrap gap-3">
-                            <button onClick={() => setSelectedProject(project)} className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:bg-blue-100">
-                              {t.projects.openDetail}<ArrowRight size={16} />
-                            </button>
-                            {project.demoUrl && (
-                              <a href={project.demoUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700">
-                                {t.projects.liveDemo}<ExternalLink size={15} />
-                              </a>
-                            )}
-                          </div>
-                        </>
-                      )}
-                    </motion.div>
+                        </div>
+
+                        <div className="mt-auto flex flex-wrap gap-3 pt-6">
+                          <button
+                            onClick={() => setSelectedProject(project)}
+                            className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-2.5 text-sm font-semibold text-blue-700 transition hover:border-blue-600 hover:bg-blue-600 hover:text-white"
+                          >
+                            {t.projects.openDetail}
+                            <ArrowRight size={16} />
+                          </button>
+
+                          {project.demoUrl && (
+                            <a
+                              href={project.demoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-2 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+                            >
+                              {t.projects.liveDemo}
+                              <ExternalLink size={15} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </motion.article>
                   </RevealSection>
                 ))}
               </div>
