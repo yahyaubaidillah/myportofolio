@@ -12,9 +12,9 @@ export const translations = {
     hero: {
       badge: 'Selamat datang di portfolio saya',
       greeting: 'Halo, saya',
-      title: 'Profesional Teknologi Informasi',
+      title: 'Hybrid IT Professional',
       subtitle:
-        'Berpengalaman dalam pengembangan aplikasi, quality assurance, project monitoring, analisis data, dokumentasi teknis, dan pendidikan informatika.',
+        'Menghubungkan project monitoring, quality assurance, dan pengembangan aplikasi untuk menjembatani kebutuhan operasional dengan solusi digital.',
       primaryButton: 'Hubungi Saya',
       secondaryButton: 'Lihat Proyek',
       statsTitle: 'Fokus Utama',
@@ -23,28 +23,32 @@ export const translations = {
     about: {
       title: 'Tentang Saya',
       subtitle:
-        'Profil singkat yang menggambarkan pendekatan profesional, akademik, dan teknis saya di bidang teknologi informasi.',
-      highlightTitle: 'Nilai yang saya bawa',
+        'Menggabungkan pemahaman proses operasional, pengendalian kualitas, dan pengembangan solusi digital.',
+      highlightTitle: 'Kompetensi yang saya bawa',
     },
     education: {
       title: 'Pendidikan',
       subtitle:
-        'Latar belakang akademik yang mendukung fondasi pengetahuan dan pengembangan profesional saya.',
+        'Riwayat pendidikan informatika beserta topik tesis dan skripsi yang tercantum pada CV.',
+      thesisLabel: 'Topik Tesis / Skripsi',
+      periodLabel: 'Periode',
     },
     experience: {
       title: 'Pengalaman',
       subtitle:
-        'Pengalaman kerja yang membentuk kemampuan saya dalam pengembangan aplikasi, quality assurance, dan implementasi solusi digital.',
+        'Pengalaman lintas fungsi dalam quality control proyek CAPEX, pengembangan aplikasi Android, dan pendidikan informatika.',
+      periodLabel: 'Periode',
     },
     skills: {
       title: 'Keahlian',
       subtitle:
-        'Kemampuan utama yang saya gunakan untuk membangun, mengevaluasi, dan mendukung solusi teknologi.',
+        'Keahlian yang ditampilkan berdasarkan pengalaman kerja, isi CV, dan teknologi yang digunakan pada proyek portofolio.',
+      note: 'Catatan: daftar teknologi pada kelompok terakhir menunjukkan teknologi yang digunakan dalam proyek, bukan penilaian tingkat kemahiran yang setara.',
     },
     projects: {
       title: 'Proyek & Riset',
       subtitle:
-        'Kumpulan proyek aplikasi, dashboard, dan topik riset yang menunjukkan pengalaman teknis, pendekatan analitis, dan minat saya pada pengembangan solusi digital.',
+        'Pilihan aplikasi operasional, dashboard monitoring, quality control CAPEX, dan proyek machine learning yang memperlihatkan penerapan teknologi pada kebutuhan nyata.',
       filterAll: 'Semua',
       filterApplication: 'Aplikasi',
       filterDashboard: 'Dashboard',
@@ -103,9 +107,9 @@ export const translations = {
     hero: {
       badge: 'Welcome to my portfolio',
       greeting: 'Hello, I am',
-      title: 'Information Technology Professional',
+      title: 'Hybrid IT Professional',
       subtitle:
-        'Experienced in application development, quality assurance, project monitoring, data analysis, technical documentation, and informatics education.',
+        'Bridging project monitoring, quality assurance, and application development to connect operational needs with digital solutions.',
       primaryButton: 'Contact Me',
       secondaryButton: 'View Projects',
       statsTitle: 'Core Focus',
@@ -114,28 +118,32 @@ export const translations = {
     about: {
       title: 'About Me',
       subtitle:
-        'A concise profile that reflects my professional, academic, and technical approach in the field of information technology.',
-      highlightTitle: 'Values I bring',
+        'Combining operational understanding, quality control, and digital solution development.',
+      highlightTitle: 'Capabilities I bring',
     },
     education: {
       title: 'Education',
       subtitle:
-        'An academic background that supports my knowledge foundation and professional growth.',
+        'Informatics education history, including the thesis topics listed in my CV.',
+      thesisLabel: 'Thesis Topic',
+      periodLabel: 'Period',
     },
     experience: {
       title: 'Experience',
       subtitle:
-        'Professional experience that shaped my capability in application development, quality assurance, and digital solution implementation.',
+        'Cross-functional experience in CAPEX project quality control, Android application development, and informatics education.',
+      periodLabel: 'Period',
     },
     skills: {
       title: 'Skills',
       subtitle:
-        'Core capabilities I use to build, evaluate, and support technology solutions.',
+        'Capabilities drawn from professional experience, the CV, and technologies used in portfolio projects.',
+      note: 'Note: technologies in the final group indicate tools used in projects, not an equivalent proficiency rating.',
     },
     projects: {
       title: 'Projects & Research',
       subtitle:
-        'A collection of application projects, dashboards, and research topics that reflect my technical experience, analytical approach, and interest in developing digital solutions.',
+        'Selected operational applications, monitoring dashboards, CAPEX quality control, and machine learning projects showing how I apply technology to real needs.',
       filterAll: 'All',
       filterApplication: 'Applications',
       filterDashboard: 'Dashboards',

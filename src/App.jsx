@@ -70,8 +70,8 @@ function App() {
   const navItems = [
     { key: 'home', label: t.nav.home, href: '#home' },
     { key: 'about', label: t.nav.about, href: '#about' },
-    { key: 'education', label: t.nav.education, href: '#education' },
     { key: 'experience', label: t.nav.experience, href: '#experience' },
+    { key: 'education', label: t.nav.education, href: '#education' },
     { key: 'skills', label: t.nav.skills, href: '#skills' },
     { key: 'projects', label: t.nav.projects, href: '#projects' },
     { key: 'contact', label: t.nav.contact, href: '#contact' },
@@ -85,8 +85,11 @@ function App() {
   ]
 
   const filteredProjects = useMemo(() => {
-    if (projectFilter === 'all') return portfolioData.projects
-    return portfolioData.projects.filter(
+    const visibleProjects = portfolioData.projects.filter(
+      (project) => project.visibility !== 'pending-review'
+    )
+    if (projectFilter === 'all') return visibleProjects
+    return visibleProjects.filter(
       (project) => project.category.id === projectFilter
     )
   }, [projectFilter])
@@ -95,8 +98,8 @@ function App() {
     const sectionIds = [
       'home',
       'about',
-      'education',
       'experience',
+      'education',
       'skills',
       'projects',
       'contact',
@@ -186,7 +189,7 @@ function App() {
       value: portfolioData.contact.phone,
       href: isPlaceholder(portfolioData.contact.phone)
         ? null
-        : `https://wa.me/${portfolioData.contact.phone.replace(/\D/g, '')}`,
+        : `https://wa.me/${portfolioData.contact.phone.replace(/\D/g, '').replace(/^0/, '62')}`,
       icon: <Phone size={20} />,
     },
     {
@@ -509,40 +512,6 @@ function App() {
           </div>
         </section>
 
-        <section id="education" className="bg-white/50 px-6 py-16 lg:px-8">
-          <div className="mx-auto max-w-7xl">
-            <RevealSection>
-              <SectionHeader
-                eyebrow={t.nav.education}
-                title={t.education.title}
-                subtitle={t.education.subtitle}
-              />
-            </RevealSection>
-
-            <div className="grid gap-6 md:grid-cols-2">
-              {portfolioData.education.map((item, index) => (
-                <RevealSection key={item.degree[language]} delay={index * 0.1}>
-                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
-                      <GraduationCap size={22} />
-                    </div>
-
-                    <h3 className="text-xl font-semibold text-slate-900">
-                      {item.degree[language]}
-                    </h3>
-                    <p className="mt-2 font-medium text-blue-600">
-                      {item.institution}
-                    </p>
-                    <p className="mt-4 leading-7 text-slate-600">
-                      {item.description[language]}
-                    </p>
-                  </div>
-                </RevealSection>
-              ))}
-            </div>
-          </div>
-        </section>
-
         <section id="experience" className="px-6 py-16 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <RevealSection>
@@ -566,11 +535,19 @@ function App() {
                       </div>
 
                       <div>
-                        <h3 className="text-xl font-semibold text-slate-900">
-                          {item.title[language]}
-                        </h3>
+                        <div className="flex flex-wrap items-center gap-3">
+                          <h3 className="text-xl font-semibold text-slate-900">
+                            {item.title[language]}
+                          </h3>
+                          {item.period && (
+                            <span className="rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
+                              {item.period}
+                            </span>
+                          )}
+                        </div>
                         <p className="mt-2 font-medium text-blue-600">
                           {item.company}
+                          {item.context?.[language] ? ` · ${item.context[language]}` : ''}
                         </p>
                         <p className="mt-4 leading-7 text-slate-600">
                           {item.description[language]}
@@ -598,6 +575,55 @@ function App() {
           </div>
         </section>
 
+        <section id="education" className="bg-white/50 px-6 py-16 lg:px-8">
+          <div className="mx-auto max-w-7xl">
+            <RevealSection>
+              <SectionHeader
+                eyebrow={t.nav.education}
+                title={t.education.title}
+                subtitle={t.education.subtitle}
+              />
+            </RevealSection>
+
+            <div className="grid gap-6 md:grid-cols-2">
+              {portfolioData.education.map((item, index) => (
+                <RevealSection key={item.degree[language]} delay={index * 0.1}>
+                  <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-sky-100 text-sky-700">
+                      <GraduationCap size={22} />
+                    </div>
+
+                    <h3 className="text-xl font-semibold text-slate-900">
+                      {item.degree[language]}
+                    </h3>
+                    <p className="mt-2 font-medium text-blue-600">
+                      {item.institution}
+                    </p>
+                    {item.period && (
+                      <span className="mt-3 inline-flex rounded-full border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-semibold text-slate-600">
+                        {t.education.periodLabel}: {item.period}
+                      </span>
+                    )}
+                    <p className="mt-4 leading-7 text-slate-600">
+                      {item.description[language]}
+                    </p>
+                    {item.thesis && (
+                      <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50/70 p-4">
+                        <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
+                          {t.education.thesisLabel}
+                        </p>
+                        <p className="mt-2 text-sm leading-7 text-slate-700">
+                          {item.thesis[language]}
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </RevealSection>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="skills" className="bg-white/50 px-6 py-16 lg:px-8">
           <div className="mx-auto max-w-7xl">
             <RevealSection>
@@ -608,7 +634,7 @@ function App() {
               />
             </RevealSection>
 
-            <div className="grid gap-6 lg:grid-cols-3">
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
               {portfolioData.skillGroups.map((group, index) => (
                 <RevealSection
                   key={group.title[language]}
@@ -617,11 +643,13 @@ function App() {
                   <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
                     <div className="mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-100 text-blue-700">
                       {index === 0 ? (
-                        <Code2 size={22} />
-                      ) : index === 1 ? (
                         <ClipboardCheck size={22} />
-                      ) : (
+                      ) : index === 1 ? (
+                        <Code2 size={22} />
+                      ) : index === 2 ? (
                         <FileText size={22} />
+                      ) : (
+                        <FolderKanban size={22} />
                       )}
                     </div>
 
@@ -643,6 +671,9 @@ function App() {
                 </RevealSection>
               ))}
             </div>
+            <p className="mt-6 max-w-4xl text-sm leading-7 text-slate-500">
+              {t.skills.note}
+            </p>
           </div>
         </section>
 
@@ -765,7 +796,7 @@ function App() {
                             <ArrowRight size={16} />
                           </button>
 
-                          {project.demoUrl && (
+                          {project.demoUrl ? (
                             <a
                               href={project.demoUrl}
                               target="_blank"
@@ -775,7 +806,11 @@ function App() {
                               {t.projects.liveDemo}
                               <ExternalLink size={15} />
                             </a>
-                          )}
+                          ) : project.demoAccessNote ? (
+                            <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800">
+                              {project.demoAccessNote[language]}
+                            </span>
+                          ) : null}
                         </div>
                       </div>
                     </motion.article>
@@ -921,6 +956,51 @@ function App() {
                     {selectedProject.detail[language]}
                   </p>
                 </div>
+
+                {selectedProject.metrics?.[language] && (
+                  <section className="rounded-3xl border border-blue-100 bg-gradient-to-br from-blue-50 via-white to-sky-50 p-5 sm:p-6">
+                    <div>
+                      <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
+                        {selectedProject.metrics[language].title}
+                      </p>
+                      <p className="mt-2 text-xs leading-6 text-slate-500">
+                        {selectedProject.metrics[language].source}
+                      </p>
+                    </div>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-3">
+                      {selectedProject.metrics[language].summary.map((metric) => (
+                        <div key={metric.label} className="rounded-2xl border border-white bg-white/90 p-4 shadow-sm">
+                          <p className="text-xs font-medium text-slate-500">{metric.label}</p>
+                          <p className="mt-2 break-words text-xl font-bold tracking-tight text-slate-900">{metric.value}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                      {selectedProject.metrics[language].breakdown.map((item) => (
+                        <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-4">
+                          <p className="text-sm font-bold text-slate-900">{item.label}</p>
+                          <div className="mt-3 grid grid-cols-3 gap-2 text-xs">
+                            <div>
+                              <p className="text-slate-500">LOP</p>
+                              <p className="mt-1 font-semibold text-slate-800">{item.lop}</p>
+                            </div>
+                            <div>
+                              <p className="text-slate-500">{language === 'id' ? 'Nilai' : 'Value'}</p>
+                              <p className="mt-1 break-words font-semibold text-slate-800">{item.value}</p>
+                            </div>
+                            <div>
+                              <p className="text-slate-500">{language === 'id' ? 'Aksi' : 'Actions'}</p>
+                              <p className="mt-1 font-semibold text-slate-800">{item.actions}</p>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">
+                      {selectedProject.metrics[language].note}
+                    </p>
+                  </section>
+                )}
 
                 {selectedProject.contributions?.[language]?.length > 0 && (
                   <div className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-5 sm:p-6">
@@ -1114,6 +1194,10 @@ function App() {
                     {t.projects.liveDemo}
                     <ExternalLink size={16} />
                   </a>
+                ) : selectedProject.demoAccessNote ? (
+                  <span className="inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-5 py-3 text-sm font-semibold text-amber-800">
+                    {selectedProject.demoAccessNote[language]}
+                  </span>
                 ) : (
                   <span />
                 )}
