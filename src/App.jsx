@@ -456,10 +456,10 @@ function App() {
               />
             </RevealSection>
 
-            <div className="grid items-start gap-8 xl:grid-cols-[340px,minmax(0,1fr)]">
-              <RevealSection className="xl:sticky xl:top-28">
-                <div className="mx-auto w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
-                  <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50 to-sky-50 p-4">
+            <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+              <RevealSection className="min-w-0 lg:col-span-3">
+                <div className="mx-auto w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:mx-0 lg:max-w-none">
+                  <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50 to-sky-50 p-3 sm:p-4">
                     <img
                       src={aboutPhoto2}
                       alt="M. Yahya Ubaidillah"
@@ -475,9 +475,9 @@ function App() {
                 </div>
               </RevealSection>
 
-              <RevealSection delay={0.1}>
-                <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
-                  <div className="max-w-none space-y-5">
+              <RevealSection delay={0.1} className="min-w-0 lg:col-span-9">
+                <div className="w-full min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+                  <div className="space-y-5">
                     {portfolioData.about[language].map((paragraph, index) => (
                       <p
                         key={index}
@@ -493,11 +493,11 @@ function App() {
                       {t.about.highlightTitle}
                     </h4>
 
-                    <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                    <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 2xl:grid-cols-3">
                       {portfolioData.highlights.map((item) => (
                         <div
                           key={item[language]}
-                          className="rounded-2xl border border-blue-100 bg-blue-50 p-4 sm:p-5"
+                          className="min-w-0 rounded-2xl border border-blue-100 bg-blue-50 p-4 sm:p-5"
                         >
                           <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm">
                             <UserRound size={18} />
