@@ -1005,6 +1005,47 @@ function App() {
                   </section>
                 )}
 
+                {selectedProject.budgetImpact?.[language] && (
+                  <section className="rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-5 sm:p-6">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-semibold uppercase tracking-wide text-emerald-700">
+                          {selectedProject.budgetImpact[language].title}
+                        </p>
+                        <p className="mt-2 max-w-4xl text-xs leading-6 text-slate-500">
+                          {selectedProject.budgetImpact[language].source}
+                        </p>
+                      </div>
+                      <span className="rounded-full border border-emerald-200 bg-white px-3 py-1.5 text-xs font-semibold text-emerald-700">
+                        {selectedProject.budgetImpact[language].badge}
+                      </span>
+                    </div>
+                    <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                      {selectedProject.budgetImpact[language].summary.map((metric) => (
+                        <div key={metric.label} className="min-w-0 rounded-2xl border border-emerald-100 bg-white/95 p-4 shadow-sm">
+                          <p className="text-xs font-medium text-slate-500">{metric.label}</p>
+                          <p className="mt-2 break-words text-lg font-bold tracking-tight text-slate-900 sm:text-xl">{metric.value}</p>
+                          {metric.detail && (
+                            <p className="mt-1 text-xs font-semibold text-emerald-700">{metric.detail}</p>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+                      {selectedProject.budgetImpact[language].breakdown.map((item) => (
+                        <div key={item.label} className="rounded-2xl border border-slate-200 bg-white p-4">
+                          <p className="text-sm font-bold text-slate-900">{item.label}</p>
+                          <p className="mt-2 text-xl font-bold text-slate-800">{item.lop}</p>
+                          <p className="mt-1 text-sm leading-6 text-slate-600">{item.impact}</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="mt-4 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-6 text-amber-900">
+                      {selectedProject.budgetImpact[language].note}
+                    </p>
+                  </section>
+                )}
+
                 {selectedProject.contributions?.[language]?.length > 0 && (
                   <div className="rounded-3xl border border-indigo-100 bg-gradient-to-br from-indigo-50 via-white to-sky-50 p-5 sm:p-6">
                     <p className="text-sm font-semibold uppercase tracking-wide text-indigo-700">

@@ -488,8 +488,8 @@ export const portfolioData = {
         en: 'Web Dashboard · Project Monitoring',
       },
       description: {
-        id: 'Dashboard monitoring yang mengubah spreadsheet proyek yang lebar menjadi pusat informasi interaktif—mulai dari rekap pivot dan pencarian data hingga pembaruan progres dan riwayat H-7.',
-        en: 'A monitoring dashboard that turns a wide project spreadsheet into an interactive information hub—from pivot summaries and data search to progress updates and H-7 history.',
+        id: 'Dashboard monitoring yang mengubah spreadsheet proyek yang lebar menjadi pusat informasi interaktif—mulai dari rekap pivot dan pencarian data hingga pembaruan progres, riwayat H-7, serta rekonsiliasi QC RAB Usulan dan RAB Final.',
+        en: 'A monitoring dashboard that turns a wide project spreadsheet into an interactive information hub—from pivot summaries and data search to progress updates, H-7 history, and QC reconciliation of proposed and final RAB values.',
       },
       metrics: {
         id: {
@@ -504,7 +504,7 @@ export const portfolioData = {
             { label: 'Return', lop: '1.803 LOP', value: 'Rp40.835.222.847', actions: '3.342 aksi' },
             { label: 'Approved', lop: '2.501 LOP', value: 'Rp22.610.233.425', actions: '2.544 aksi' },
           ],
-          note: 'Angka ini menunjukkan cakupan LOP, nilai, dan aktivitas yang tercatat pada statistik sumber. Angka tersebut bukan nominal penghematan RAB. Penghematan aktual perlu dihitung dari perbandingan usulan awal dan RAB final untuk LOP yang sama.',
+          note: 'Angka ini menunjukkan cakupan aktivitas QC pada snapshot sumber, bukan nominal penurunan RAB. Rekonsiliasi RAB Usulan dan RAB Final ditampilkan terpisah di bawah agar kedua jenis metrik tidak tercampur.',
         },
         en: {
           title: 'CAPEX QC activity statistics',
@@ -518,22 +518,59 @@ export const portfolioData = {
             { label: 'Return', lop: '1,803 LOP', value: 'IDR 40,835,222,847', actions: '3,342 actions' },
             { label: 'Approved', lop: '2,501 LOP', value: 'IDR 22,610,233,425', actions: '2,544 actions' },
           ],
-          note: 'These figures show the LOP volume, value, and activities recorded in the source statistics. They are not a verified RAB savings amount. Actual savings must be calculated by comparing the initial proposal and final RAB for the same LOP.',
+          note: 'These figures show the QC activity volume and value in the source snapshot, not the RAB reduction. Proposed-to-final RAB reconciliation is presented separately below to keep the two metric types distinct.',
+        },
+      },
+      budgetImpact: {
+        id: {
+          title: 'Rekonsiliasi RAB Usulan vs RAB Final',
+          badge: 'Penurunan bersih 18,52%',
+          source: 'Sumber: dashboard AISS untuk status CLOSED dan rekap CSV rekonsiliasi. AISS mencatat 12.882 LOP CLOSED; analisis menggunakan 12.881 pasangan RAB lengkap. Satu record tanpa RAB Final dikecualikan.',
+          summary: [
+            { label: 'Pasangan RAB lengkap', value: '12.881 LOP' },
+            { label: 'Total RAB Usulan', value: 'Rp74.355.940.312' },
+            { label: 'Total RAB Final', value: 'Rp60.585.862.383' },
+            { label: 'Penurunan bersih', value: 'Rp13.770.077.929', detail: '18,52% dari RAB Usulan' },
+          ],
+          breakdown: [
+            { label: 'RAB Final lebih rendah', lop: '4.503 LOP', impact: 'Penurunan Rp15.972.191.786' },
+            { label: 'RAB Final lebih tinggi', lop: '1.449 LOP', impact: 'Kenaikan Rp2.202.113.857' },
+            { label: 'Tidak berubah', lop: '6.929 LOP', impact: 'Tidak ada selisih' },
+          ],
+          note: 'Penurunan bersih dihitung dari jumlah RAB Usulan dikurangi RAB Final pada 12.881 pasangan nilai yang lengkap. Angka ini merupakan penurunan nilai RAB agregat, bukan penghematan kas yang telah terealisasi. Review QC tetap harus menjaga kesesuaian volume, ruang lingkup, dan spesifikasi teknis Telkom.',
+        },
+        en: {
+          title: 'Proposed vs Final RAB Reconciliation',
+          badge: '18.52% net reduction',
+          source: 'Sources: AISS dashboard for CLOSED status and the RAB reconciliation CSV. AISS records 12,882 CLOSED LOPs; the analysis uses 12,881 complete RAB pairs. One record without a final RAB value is excluded.',
+          summary: [
+            { label: 'Complete RAB pairs', value: '12,881 LOPs' },
+            { label: 'Total Proposed RAB', value: 'IDR 74,355,940,312' },
+            { label: 'Total Final RAB', value: 'IDR 60,585,862,383' },
+            { label: 'Net reduction', value: 'IDR 13,770,077,929', detail: '18.52% of Proposed RAB' },
+          ],
+          breakdown: [
+            { label: 'Final RAB lower than proposal', lop: '4,503 LOPs', impact: 'Reduction of IDR 15,972,191,786' },
+            { label: 'Final RAB higher than proposal', lop: '1,449 LOPs', impact: 'Increase of IDR 2,202,113,857' },
+            { label: 'Unchanged', lop: '6,929 LOPs', impact: 'No variance' },
+          ],
+          note: 'The net reduction is calculated as Proposed RAB minus Final RAB across 12,881 complete value pairs. This is an aggregate reduction in RAB value, not realized cash savings. QC review must continue to preserve the required quantities, scope of work, and Telkom technical specifications.',
         },
       },
       detail: {
-        id: 'Saya merancang dan mengembangkan dashboard web ini secara end-to-end untuk mengubah spreadsheet proyek yang besar menjadi ruang monitoring yang lebih mudah ditelusuri. Pengguna dapat melihat ringkasan per regional, progres instalasi, dokumen NDE per batch, dan status Smile; menelusuri tabel detail dengan filter dan sortir; mengekspor data sesuai tampilan; serta memantau perubahan progres dalam rentang H-7. Pembaruan progres dilakukan melalui form dengan pilihan baku dan catatan bertanggal, sementara perubahan dicatat pada log terpisah.',
-        en: 'I designed and developed this web dashboard end-to-end to turn a large project spreadsheet into a more navigable monitoring workspace. Users can review regional summaries, installation progress, NDE documents by batch, and Smile status; explore detailed tables with filters and sorting; export the currently displayed data; and review progress changes within an H-7 window. Progress updates use a standardized form and dated comments, while changes are recorded in a separate log.',
+        id: 'Saya merancang dan mengembangkan dashboard web ini secara end-to-end untuk mengubah spreadsheet proyek yang besar menjadi ruang monitoring yang lebih mudah ditelusuri. Pengguna dapat melihat ringkasan per regional, progres instalasi, dokumen NDE per batch, dan status Smile; menelusuri tabel detail dengan filter dan sortir; mengekspor data sesuai tampilan; serta memantau perubahan progres dalam rentang H-7. Saya juga melakukan rekonsiliasi nilai RAB Usulan dan RAB Final untuk mendukung evaluasi QC pada pekerjaan berstatus CLOSED.',
+        en: 'I designed and developed this web dashboard end-to-end to turn a large project spreadsheet into a more navigable monitoring workspace. Users can review regional summaries, installation progress, NDE documents by batch, and Smile status; explore detailed tables with filters and sorting; export the currently displayed data; and review progress changes within an H-7 window. I also reconciled proposed and final RAB values to support QC evaluation for CLOSED work items.',
       },
       contributionIntro: {
-        id: 'Kontribusi saya berfokus pada menjembatani data operasional dan kebutuhan pengguna. Saya tidak mengganti spreadsheet sumber; saya membangun lapisan dashboard agar proses monitoring yang sebelumnya tersebar dalam tabel dan rekap manual menjadi lebih terarah. Dalam proses QC, review RAB/BOQ, designator, volume, dan biaya membantu mengidentifikasi usulan yang berpotensi melonjak untuk diklarifikasi atau dikembalikan sebelum approval, dengan tetap menjaga kesesuaian pekerjaan terhadap spesifikasi Telkom.',
-        en: 'My contribution focused on bridging operational data and user needs. Rather than replacing the source spreadsheet, I built a dashboard layer that makes monitoring—previously spread across tables and manual summaries—more structured and accessible. In QC, reviewing RAB/BOQ, designators, quantities, and costs helps identify proposals that may increase materially for clarification or return before approval, while maintaining compliance with Telkom specifications.',
+        id: 'Kontribusi saya berfokus pada menjembatani data operasional dan kebutuhan pengguna. Saya tidak mengganti spreadsheet sumber; saya membangun lapisan dashboard agar proses monitoring yang sebelumnya tersebar dalam tabel dan rekap manual menjadi lebih terarah. Dalam proses QC, review RAB/BOQ, designator, volume, dan biaya membantu mengidentifikasi usulan yang berpotensi melonjak untuk diklarifikasi atau dikembalikan sebelum approval. Analisis 12.881 pasangan RAB lengkap menunjukkan penurunan bersih nilai RAB sebesar Rp13.770.077.929 (18,52%), setelah memperhitungkan nilai yang naik dan tetap, dengan tetap menjaga kesesuaian pekerjaan terhadap spesifikasi Telkom.',
+        en: 'My contribution focused on bridging operational data and user needs. Rather than replacing the source spreadsheet, I built a dashboard layer that makes monitoring—previously spread across tables and manual summaries—more structured and accessible. In QC, reviewing RAB/BOQ, designators, quantities, and costs helps identify proposals that may increase materially for clarification or return before approval. Analysis of 12,881 complete RAB pairs shows a net reduction in RAB value of IDR 13,770,077,929 (18.52%), after accounting for increases and unchanged values, while maintaining compliance with Telkom specifications.',
       },
       contributions: {
         id: [
           'Memahami struktur data dan kebutuhan monitoring untuk menentukan informasi penting yang perlu ditampilkan.',
           'Melakukan review usulan RAB/BOQ, designator, volume, dan biaya untuk membantu mengendalikan usulan yang berpotensi melonjak sebelum RAB final disetujui.',
           'Memastikan proses pengendalian biaya tidak mengubah ruang lingkup pekerjaan dan tetap mengacu pada spesifikasi Telkom.',
+          'Merekonsiliasi 12.881 pasangan RAB lengkap pada LOP CLOSED: penurunan bersih Rp13.770.077.929 atau 18,52% dari total RAB Usulan, setelah memperhitungkan LOP dengan nilai final lebih tinggi maupun tidak berubah.',
           'Merancang antarmuka yang memudahkan pengguna berpindah dari ringkasan regional dan status ke tabel pekerjaan yang lebih detail.',
           'Mengembangkan alur Google Apps Script dan Google Sheets untuk pencarian, filter, sortir, ekspor, dan pembaruan progres.',
           'Menerapkan pilihan progres baku, komentar bertanggal, verifikasi penyimpanan, serta pencatatan perubahan.',
@@ -543,6 +580,7 @@ export const portfolioData = {
           'Reviewed the data structure and monitoring needs to identify the information users needed to see.',
           'Reviewed proposed RAB/BOQ, designators, quantities, and costs to help control proposals that could increase materially before final RAB approval.',
           'Ensured that cost control did not change the work scope and remained aligned with Telkom specifications.',
+          'Reconciled 12,881 complete RAB pairs for CLOSED LOPs: a net reduction of IDR 13,770,077,929, or 18.52% of proposed RAB, after accounting for higher and unchanged final values.',
           'Designed an interface that helps users move from regional and status summaries to detailed project records.',
           'Developed Google Apps Script and Google Sheets workflows for search, filtering, sorting, exports, and progress updates.',
           'Implemented standardized progress options, dated comments, save verification, and change logging.',
@@ -554,8 +592,8 @@ export const portfolioData = {
         en: 'From raw data to dashboard',
       },
       galleryIntro: {
-        id: 'Tujuh tampilan berikut memperlihatkan hasil dashboard, sumber data, sebagian proses implementasi, dan statistik aktivitas QC yang telah disanitasi.',
-        en: 'These seven views show the dashboard experience, its data source, part of the implementation process, and a sanitized QC activity snapshot.',
+        id: 'Sembilan tampilan berikut memperlihatkan dashboard, sumber data, proses implementasi, statistik aktivitas QC, dan rekonsiliasi RAB dengan detail operasional yang disamarkan.',
+        en: 'These nine views show the dashboard, source data, implementation process, QC activity statistics, and RAB reconciliation with operational details sanitized.',
       },
       problem: {
         id: 'Data proyek tersimpan dalam spreadsheet dengan banyak kolom. Rekap regional, batch, dan status perlu dibuat berulang secara manual; pembaruan progres dan History Progress rawan tidak seragam; serta proyek yang tidak bergerak selama tujuh hari sulit dikenali dengan cepat.',
@@ -715,14 +753,36 @@ export const portfolioData = {
             en: 'A cropped view showing only M. Yahya Ubaidillah’s statistics and the Return, Approved, and Total headers. Other employees’ rows are excluded.',
           },
         },
+        {
+          src: '/projects/qe-relokasi-capex/08-aiss-capex-closed-summary.png',
+          title: {
+            id: 'Ringkasan AISS status CLOSED',
+            en: 'AISS CLOSED status summary',
+          },
+          description: {
+            id: 'Cuplikan kolom CLOSED yang menunjukkan 12.882 LOP dan nilai RAB Final Rp60.585.862.383. Detail regional dan baris pekerjaan disembunyikan.',
+            en: 'A cropped view of the CLOSED column showing 12,882 LOPs and a Final RAB value of IDR 60,585,862,383. Regional and work-item details are hidden.',
+          },
+        },
+        {
+          src: '/projects/qe-relokasi-capex/09-rab-usulan-final-reconciliation.png',
+          title: {
+            id: 'Rekonsiliasi RAB Usulan dan Final',
+            en: 'Proposed and Final RAB reconciliation',
+          },
+          description: {
+            id: 'Rekap agregat 12.881 pasangan nilai RAB lengkap: RAB Usulan Rp74.355.940.312, RAB Final Rp60.585.862.383, dan penurunan bersih Rp13.770.077.929.',
+            en: 'Aggregate reconciliation of 12,881 complete RAB pairs: Proposed RAB IDR 74,355,940,312, Final RAB IDR 60,585,862,383, and a net reduction of IDR 13,770,077,929.',
+          },
+        },
       ],
       demoNotice: {
         id: 'Aplikasi ini dibuat untuk kebutuhan monitoring internal dan terhubung dengan spreadsheet proyek. Tautan demo langsung tidak ditampilkan pada portofolio publik sampai izin akses Google, sanitasi data, dan persetujuan publikasi dipastikan. Demo dapat dibahas atau diperlihatkan atas permintaan sesuai ketentuan akses.',
         en: 'This application was built for internal monitoring and is connected to project spreadsheets. A direct demo link is not shown on the public portfolio until Google access permissions, data sanitization, and publication approval are confirmed. A walkthrough may be discussed or provided upon request, subject to access requirements.',
       },
       sourceNote: {
-        id: 'Sebagian identitas, ID pekerjaan, nama LOP, referensi dokumen, nilai finansial, dan komentar operasional pada screenshot telah disamarkan. Gambar editor Apps Script merupakan cuplikan implementasi, bukan paket source code lengkap. Dampak dijelaskan secara kualitatif tanpa klaim penghematan waktu atau peningkatan produktivitas yang belum diukur.',
-        en: 'Selected identities, project IDs, LOP names, document references, financial values, and operational comments have been obscured in the screenshots. The Apps Script editor image is an implementation glimpse, not a complete source-code package. Outcomes are described qualitatively without unmeasured time-saving or productivity claims.',
+        id: 'Screenshot bukti QC menampilkan ringkasan agregat saja; identitas, ID LOP, nama branch, dan nilai per pekerjaan disembunyikan. Satu record tanpa RAB Final dikecualikan dari rekonsiliasi. Penurunan Rp13.770.077.929 merupakan selisih agregat RAB Usulan dan RAB Final, bukan klaim penghematan kas terealisasi. Gambar editor Apps Script merupakan cuplikan implementasi, bukan paket source code lengkap.',
+        en: 'QC evidence screenshots show aggregate summaries only; identities, LOP IDs, branch names, and per-work-item values are hidden. One record without a Final RAB value is excluded from reconciliation. The IDR 13,770,077,929 reduction is an aggregate difference between Proposed and Final RAB, not a claim of realized cash savings. The Apps Script editor image is an implementation excerpt, not a complete source-code package.',
       },
     },
     {
