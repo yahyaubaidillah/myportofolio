@@ -456,50 +456,53 @@ function App() {
               />
             </RevealSection>
 
-            <div className="grid gap-8 lg:grid-cols-3">
-              <RevealSection>
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
+            <div className="grid items-start gap-8 xl:grid-cols-[340px,minmax(0,1fr)]">
+              <RevealSection className="xl:sticky xl:top-28">
+                <div className="mx-auto w-full max-w-sm rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
                   <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-blue-50 to-sky-50 p-4">
                     <img
                       src={aboutPhoto2}
                       alt="M. Yahya Ubaidillah"
-                      className="w-full rounded-2xl object-cover"
+                      className="aspect-[4/5] w-full rounded-2xl object-cover"
                     />
                   </div>
-                  <h3 className="mt-5 text-xl font-bold text-slate-900">
+                  <h3 className="mt-5 text-xl font-bold text-slate-900 sm:text-2xl">
                     {portfolioData.name}
                   </h3>
-                  <p className="mt-2 text-sm text-blue-600">
+                  <p className="mt-2 text-sm font-medium text-blue-600">
                     {portfolioData.role[language]}
                   </p>
                 </div>
               </RevealSection>
 
               <RevealSection delay={0.1}>
-                <div className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm lg:col-span-2">
-                  <div className="space-y-5">
+                <div className="min-w-0 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6 lg:p-8">
+                  <div className="max-w-none space-y-5">
                     {portfolioData.about[language].map((paragraph, index) => (
-                      <p key={index} className="leading-8 text-slate-600">
+                      <p
+                        key={index}
+                        className="text-[15px] leading-8 text-slate-600 sm:text-base"
+                      >
                         {paragraph}
                       </p>
                     ))}
                   </div>
 
                   <div className="mt-8">
-                    <h4 className="text-lg font-semibold text-slate-900">
+                    <h4 className="text-lg font-semibold text-slate-900 sm:text-xl">
                       {t.about.highlightTitle}
                     </h4>
 
-                    <div className="mt-5 grid gap-4 md:grid-cols-3">
+                    <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                       {portfolioData.highlights.map((item) => (
                         <div
                           key={item[language]}
-                          className="rounded-2xl border border-blue-100 bg-blue-50 p-4"
+                          className="rounded-2xl border border-blue-100 bg-blue-50 p-4 sm:p-5"
                         >
                           <div className="mb-3 inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white text-blue-700 shadow-sm">
                             <UserRound size={18} />
                           </div>
-                          <p className="text-sm leading-7 text-slate-700">
+                          <p className="text-sm leading-7 text-slate-700 sm:text-[15px]">
                             {item[language]}
                           </p>
                         </div>
